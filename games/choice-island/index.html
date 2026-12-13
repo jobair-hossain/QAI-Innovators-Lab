@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choice Island</title>
+<meta name="claude:search" content="A colorful interactive learning website for children aged 6 to 12 about the consequences of lying, cheating, mean words, broken promises and other choices. Children explore an illustrated island map, read branching picture stories with read-aloud, play eight different mini-games, answer what-would-you-do questions and earn stars and badges. Similar to a character-education or social-emotional learning game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Choice Island home"><span class="logo-owl" id="logoOwl"></span><span>Choice Island</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#home" data-nav="home"><span data-icon="map"></span>Map</a>
+    <a href="#badges" data-nav="badges"><span data-icon="medal"></span>My badges</a>
+    <a href="#grown-ups" data-nav="grown-ups"><span data-icon="people"></span>Grown-ups</a>
+  </nav>
+  <div class="tools">
+    <span class="star-count" id="starCount" title="Stars collected"><span data-icon="star"></span><b>0</b></span>
+    <button class="tool" id="readToggle" aria-pressed="false" title="Read stories to me"><span data-icon="speaker"></span><span class="tool-label">Read to me</span></button>
+    <button class="tool" id="soundToggle" aria-pressed="true" title="Sound effects"><span data-icon="speaker"></span><span class="tool-label">Sounds</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HOME -->
+  <section class="view" id="view-home">
+    <div class="hero band">
+      <div class="hero-text">
+        <h1>Choice Island</h1>
+        <p class="lead">Every choice leads somewhere. Read a story, make a choice, play a game, and find out where your choices take you!</p>
+        <div class="ollie-says"><div class="ollie" id="heroOwl"></div><p class="bubble" id="heroBubble">Hi, I'm Ollie! Tap a place on the island to start an adventure.</p></div>
+      </div>
+      <div class="map-wrap" id="map"></div>
+    </div>
+
+    <div class="band how">
+      <h2>How each adventure works</h2>
+      <ol class="steps">
+        <li><span class="step-ic" data-icon="book"></span><b>Read</b><span>A picture story with a big choice. What happens next is up to you!</span></li>
+        <li><span class="step-ic" data-icon="play"></span><b>Play</b><span>A game where you can see your choices grow, crack, bloom or ripple.</span></li>
+        <li><span class="step-ic" data-icon="think"></span><b>Think</b><span>"What would you do?" questions from real life, with no wrong-answer buzzers.</span></li>
+        <li><span class="step-ic" data-icon="talk"></span><b>Talk</b><span>Questions to talk about with a grown-up, and a promise to make.</span></li>
+      </ol>
+    </div>
+
+    <div class="band list">
+      <h2>All adventures</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ONE ADVENTURE -->
+  <section class="view" id="view-adventure" hidden></section>
+
+  <!-- BADGES -->
+  <section class="view" id="view-badges" hidden>
+    <div class="band badges-band">
+      <h1>My badges</h1>
+      <p class="lead" id="badgeLead"></p>
+      <div class="medals" id="medals"></div>
+      <div class="reset">
+        <button class="btn ghost" id="resetBtn">Start over</button>
+        <span id="resetConfirm" hidden>Clear all stars, badges and promises on this device? <button class="btn small danger" id="resetYes">Yes, clear</button> <button class="btn small ghost" id="resetNo">Keep them</button></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROWN-UPS -->
+  <section class="view" id="view-grown-ups" hidden>
+    <div class="band grown">
+      <h1>For parents and teachers</h1>
+      <p class="lead">Choice Island helps children aged 6 to 12 discover, through stories and play rather than lectures, how choices like lying, cheating, mean words and broken promises lead to consequences, and how honesty, kindness and repair make things better.</p>
+      <div class="cols">
+        <article>
+          <h2>How to use it</h2>
+          <ul>
+            <li><b>One adventure at a time.</b> Each takes about 15 to 20 minutes: story, game, questions and a talk.</li>
+            <li><b>Let children choose the "wrong" path.</b> Every story lets them explore both choices. Seeing the consequence is the lesson; there is no punishment in the game.</li>
+            <li><b>Ages 6 to 8:</b> turn on "Read to me" in the top bar and sit together. Let the child press the buttons.</li>
+            <li><b>Ages 9 to 12:</b> they can play alone, then share their "Talk together" answers with you.</li>
+            <li><b>Finish with the talk.</b> The conversation and the promise the child picks are where the learning sticks.</li>
+          </ul>
+        </article>
+        <article>
+          <h2>What we believe</h2>
+          <ul>
+            <li><b>Accountability without shame.</b> Characters make mistakes, face real consequences and repair them. Nobody is a "bad kid".</li>
+            <li><b>Repair is always possible.</b> Saying sorry, telling the truth late, and trying again are all shown as brave.</li>
+            <li><b>Not just obedience.</b> The goal is empathy, honesty, self-control and thinking ahead, not fear of getting caught.</li>
+            <li><b>Grown-ups make mistakes too.</b> Show children you can apologize and repair as well.</li>
+          </ul>
+        </article>
+      </div>
+      <h2>The eight adventures</h2>
+      <div class="guide-table" id="guideTable"></div>
+      <h2>Privacy</h2>
+      <p>Choice Island needs no account and asks for no names. Stars, badges and promises are saved only in this browser on this device, and nothing is sent anywhere. "Read to me" uses your device's built-in voice.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot band">
+  <p><b>Choice Island</b> · Learn through choices, not lectures.</p>
+  <p>For children aged 6 to 12 and the grown-ups who love them.</p>
+  <p><a href="../../program-life.html" target="_top" style="color:#fff;font-weight:700">Part of the Future Innovators Lab · Back to the lab</a></p>
+</footer>
+
+<div class="celebrate" id="celebrate" hidden role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
+  <div class="celebrate-card">
+    <div class="celebrate-medal" id="celebrateMedal"></div>
+    <h2 id="celebrateTitle"></h2>
+    <p id="celebrateText"></p>
+    <button class="btn big" id="celebrateClose">Yay!</button>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</div>
+
+<script src="art.js?v=4"></script>
+<script src="content.js?v=4"></script>
+<script src="games.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

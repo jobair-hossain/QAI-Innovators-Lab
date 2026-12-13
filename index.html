@@ -1,566 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Innovators Lab | UCA Summer Camp</title>
-  <meta
-    name="description"
-    content="AI Innovators Lab is a UCA summer camp introducing students ages 12-18 to programming, AI, and hands-on learning experiences."
-  />
-  <style>
-    :root {
-      --primary: #4f2d7f;
-      --primary-dark: #3c215f;
-      --accent: #f4f1f8;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --white: #ffffff;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      --radius: 18px;
-      --max-width: 1100px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background: linear-gradient(to bottom, #faf9fc 0%, #ffffff 35%);
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      width: min(92%, var(--max-width));
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.9rem 0;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary-dark);
-      letter-spacing: 0.2px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-      font-size: 0.95rem;
-    }
-
-    .hero {
-      padding: 4.5rem 0 3rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--primary-dark);
-      border: 1px solid #ddd2ef;
-      padding: 0.4rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.1;
-      margin: 0 0 1rem;
-      color: #1c1430;
-    }
-
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin: 0 0 1.5rem;
-      max-width: 62ch;
-    }
-
-    .button-group {
-      display: flex;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 1.2rem;
-      border-radius: 12px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      text-decoration: none;
-    }
-
-    .btn-secondary {
-      background: white;
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background: #fafafa;
-      text-decoration: none;
-    }
-
-    .hero-card,
-    .card,
-    .highlight,
-    .about-figure {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card {
-      padding: 1.5rem;
-    }
-
-    .hero-card h3,
-    .card h3 {
-      margin-top: 0;
-      margin-bottom: 1rem;
-      color: var(--primary-dark);
-      font-size: 1.1rem;
-    }
-
-    .info-list {
-      display: grid;
-      gap: 0.8rem;
-    }
-
-    .info-item {
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .info-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .label {
-      display: block;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 0.18rem;
-      font-weight: 700;
-    }
-
-    .value {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    section {
-      padding: 1.3rem 0 2.4rem;
-    }
-
-    .section-title {
-      font-size: 1.75rem;
-      margin-bottom: 0.7rem;
-      color: #1c1430;
-    }
-
-    .section-lead {
-      max-width: 72ch;
-      color: var(--muted);
-      margin-bottom: 1.4rem;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    .card {
-      padding: 1.3rem;
-    }
-
-    .highlight {
-      padding: 1.5rem;
-      background: linear-gradient(135deg, #f8f5fc 0%, #ffffff 100%);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    ul {
-      margin: 0.4rem 0 0;
-      padding-left: 1.2rem;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .about-figure {
-      padding: 0.9rem;
-    }
-
-    .about-figure img {
-      width: 100%;
-      display: block;
-      border-radius: 12px;
-      object-fit: cover;
-    }
-
-    .about-figure figcaption {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 0.7rem;
-      text-align: center;
-    }
-
-    footer {
-      margin-top: 2rem;
-      padding: 2rem 0 2.8rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .footer-note {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .about-grid,
-      .cards,
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-
-      .nav {
-        flex-direction: column;
-        gap: 0.7rem;
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        padding-top: 3rem;
-      }
-
-      .nav-links {
-        gap: 0.8rem;
-        font-size: 0.92rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Innovators Lab · From Curiosity to Innovation</title>
+<meta name="description" content="Future Innovators Lab at the University of Central Arkansas offers hands-on learning in AI, cybersecurity, quantum computing and life skills for ages 6 to college, including summer camps and learning games.">
+<meta property="og:title" content="Future Innovators Lab · From Curiosity to Innovation">
+<meta property="og:description" content="Future Innovators Lab at the University of Central Arkansas offers hands-on learning in AI, cybersecurity, quantum computing and life skills for ages 6 to college, including summer camps and learning games.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A1A3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('fil-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">AI Innovators Lab</div>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#schedule">Schedule</a>
-        <a href="#details">Camp Details</a>
-        <a href="#contact">Contact</a>
-        <a href="https://securelb.imodules.com/s/1618/bp21/interior.aspx?sid=1618&gid=1&pgid=2561&cid=4945" target="_blank" rel="noopener noreferrer">Register</a>
-        <a href="projects.html">Projects</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-row">
+<a class="brand" href="index.html" aria-label="Future Innovators Lab home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E6BFF"/><stop offset="1" stop-color="#7357FF"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgh)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-opacity=".6"><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(-32 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(32 24 24)"/></g><path d="M24 14.5l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#FFC23D"/><circle cx="38.2" cy="15.6" r="2.7" fill="#4BE3A3"/><circle cx="9.8" cy="32.4" r="2.2" fill="#6FD3FF"/></svg><span><b>Future Innovators Lab</b><small>From Curiosity to Innovation</small></span></a>
+<nav aria-label="Main"><ul class="nav" id="nav"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="about.html">About</a></li><li><button class="menu-btn" aria-expanded="false" aria-controls="m2">Programs<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="menu" id="m2"><li><a class="p-brand" href="programs.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span><b>All programs</b><small>Four programs, four age pathways</small></span></a></li><li><a class="p-ai" href="program-ai.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z"/></svg></span><span><b>Artificial Intelligence</b><small>AI Innovators Lab</small></span></a></li><li><a class="p-cyber" href="program-cyber.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span><span><b>Cybersecurity</b><small>Cyber Innovators Lab</small></span></a></li><li><a class="p-quantum" href="program-quantum.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg></span><span><b>Quantum Computing</b><small>Quantum Innovators Lab</small></span></a></li><li><a class="p-life" href="program-life.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>Life Skills</b><small>Life Innovators Lab · Life Journey game</small></span></a></li><li><a class="p-life" href="games/choice-island/index.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3-2H9c-.5 1-1.5 2-3 2a4 4 0 0 1 0-8zM8 11v4M6 13h4M15.5 12.5h.01M17.5 14h.01"/></svg></span><span><b>Choice Island</b><small>Story game about honesty · ages 6–12</small></span></a></li></ul></li><li><button class="menu-btn" aria-expanded="false" aria-controls="m3">Summer Camps<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="menu" id="m3"><li><a class="p-brand" href="camps.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span><span><b>All summer camps</b><small>Dates, format and FAQ</small></span></a></li><li><a class="p-ai" href="camp-2026.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z"/></svg></span><span><b>Summer 2026</b><small>AI Innovators Lab · completed</small></span></a></li><li><a class="p-quantum" href="camp-2027.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg></span><span><b>Summer 2027</b><small>Quantum-AI Innovators Lab · planning</small></span></a></li></ul></li><li><a href="resources.html">Resources</a></li><li><a href="projects.html">Projects</a></li><li><button class="menu-btn" aria-expanded="false" aria-controls="m6">More<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="menu" id="m6"><li><a class="p-brand" href="team.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 .6 3 2.8 3 6"/></svg></span><span><b>Our Team</b><small>Faculty, mentors and volunteers</small></span></a></li><li><a class="p-life" href="partners.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg></span><span><b>Partners and Sponsors</b><small>Who makes the lab possible</small></span></a></li><li><a class="p-cyber" href="get-involved.html"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v5M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4.5A7.5 7.5 0 0 1 11.5 21h-.5a6 6 0 0 1-5-2.7L3.6 14a1.6 1.6 0 0 1 2.6-1.8L7 13"/></svg></span><span><b>Get Involved</b><small>Join, volunteer, partner or ask a question</small></span></a></li></ul></li><li class="nav-cta"><a class="btn" href="get-involved.html">Get Involved</a></li></ul></nav>
+<div class="head-tools">
+<button class="icon-btn theme-btn" id="themeBtn" aria-label="Dark mode" aria-pressed="false"><svg class="ic sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><svg class="ic moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+<a class="btn sm" href="get-involved.html">Get Involved</a>
+<button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<main id="main">
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">UCA Summer Camp 2026</div>
-          <h1>AI Innovators Lab: From Code to Intelligent Systems</h1>
-          <p>
-            A commuter summer camp designed to introduce young learners to programming,
-            artificial intelligence, and hands-on problem solving through guided activities,
-            team collaboration, and creative project development.
-          </p>
+<section class="hero"><canvas id="heroCanvas" aria-hidden="true"></canvas><div class="wrap hero-in">
+<div><span class="kicker"><span class="dot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span>Summer 2027: the Quantum-AI Innovators Lab camp is in planning</span>
+<h1>From Curiosity to <span class="grad">Innovation</span></h1>
+<p class="lead">Future Innovators Lab is a University of Central Arkansas education and outreach initiative. It offers age-appropriate, hands-on learning in artificial intelligence, cybersecurity, quantum computing and essential life skills.</p>
+<ul class="hero-tags"><li class="p-ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z"/></svg>Artificial Intelligence</li><li class="p-cyber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Cybersecurity</li><li class="p-quantum"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg>Quantum Computing</li><li class="p-life"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Life Skills</li></ul>
+<div class="btn-row"><a class="btn lg light" href="programs.html">Explore programs<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn lg outline-light" href="camps.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg> Summer camps</a></div></div>
+<aside class="hero-panel" aria-labelledby="finderTitle"><h2 id="finderTitle">Find your pathway</h2><p>Move the slider to the learner's age.</p>
+<div class="finder-age"><output id="ageOut" for="ageRange">10</output><span>years old</span></div>
+<label class="sr" for="ageRange">Learner's age</label><input type="range" id="ageRange" min="6" max="25" value="10">
+<div class="finder-result" id="finderResult" aria-live="polite"></div></aside>
+</div></section>
+<div class="wrap"><div class="stats">
+<div class="stat p-ai reveal"><b>4</b><span>Learning programs</span></div>
+<div class="stat p-cyber reveal"><b>4</b><span>Age-based pathways, 8 to 18+</span></div>
+<div class="stat p-quantum reveal"><b>8</b><span>Guided AI projects from the 2026 camp</span></div>
+<div class="stat p-life reveal"><b>15</b><span>Story adventures and chapters in two games</span></div>
+</div></div>
+<section class="section "><div class="wrap"><div class="sec-head p-brand"><p class="eyebrow">Learning programs</p><h2>Four labs. One mission.</h2><p class="lead">Each program has pathways for every age, from first games to college research workshops. The AI Innovators Lab remains our flagship program.</p></div><div class="grid g4"><article class="card hover prog-card p-ai reveal"><div class="pc-top"></div><div class="pc-body"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z"/></svg></div><p class="eyebrow" style="margin-bottom:6px">Artificial Intelligence</p><h3>AI Innovators Lab</h3><p>From first patterns to real machine-learning projects. Students learn how AI works, build their own models and ask when AI should and should not be trusted.</p><ul class="chips"><li>Python</li><li>Artificial intelligence</li><li>Machine learning</li><li>Generative AI</li><li>Responsible AI</li></ul><a class="link-arrow" href="program-ai.html">Explore Artificial Intelligence<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="card hover prog-card p-cyber reveal"><div class="pc-top"></div><div class="pc-body"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></div><p class="eyebrow" style="margin-bottom:6px">Cybersecurity</p><h3>Cyber Innovators Lab</h3><p>Online safety and privacy for the youngest learners, and cryptography and ethical hacking in safe practice labs for teens and college students.</p><ul class="chips"><li>Online safety</li><li>Digital privacy</li><li>Ethical hacking</li><li>Cryptography</li><li>Cybersecurity fundamentals</li></ul><a class="link-arrow" href="program-cyber.html">Explore Cybersecurity<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="card hover prog-card p-quantum reveal"><div class="pc-top"></div><div class="pc-body"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg></div><p class="eyebrow" style="margin-bottom:6px">Quantum Computing</p><h3>Quantum Innovators Lab</h3><p>Qubits, superposition and entanglement made visual and hands-on, leading to programming real quantum circuits.</p><ul class="chips"><li>Quantum foundations</li><li>Qubits</li><li>Quantum circuits</li><li>Quantum programming</li></ul><a class="link-arrow" href="program-quantum.html">Explore Quantum Computing<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="card hover prog-card p-life reveal"><div class="pc-top"></div><div class="pc-body"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><p class="eyebrow" style="margin-bottom:6px">Life Skills</p><h3>Life Innovators Lab</h3><p>Honest choices, teamwork, leadership and money sense, taught through story games, reflection and real team projects.</p><ul class="chips"><li>Critical thinking</li><li>Communication</li><li>Leadership</li><li>Teamwork</li><li>Financial literacy</li><li>Ethics</li><li>Decision-making</li></ul><a class="link-arrow" href="program-life.html">Explore Life Skills<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article></div></div></section>
+<section class="section tint"><div class="wrap"><div class="sec-head p-life"><p class="eyebrow">Learn by playing</p><h2>Games that teach the lessons that matter</h2><p class="lead">Two story games help children aged 6 to 12 see where small choices like lying, cheating and unkind words can lead. Kids learn through choices, not lectures.</p></div><div class="grid" style="gap:26px">
+<article class="card game-card p-life reveal" id="life-journey"><div class="gc-art" style="background:#72d5fb"><img src="assets/img/life-journey-valley.jpg" alt="" loading="lazy"><img src="assets/img/lj-fox.png" alt="" loading="lazy" style="position:relative;width:44%;height:auto;inset:auto"></div><div class="gc-body"><span class="badge">Ages 6–12 · Life Skills</span><h3 style="margin-top:12px;font-size:28px">Life Journey</h3><p>Pip the fox guides children along a trail of seven chapters. Each chapter has a hands-on experiment with a meter that changes with every choice, five short stories with feedback on each answer, and questions to talk over.</p><ul class="chips"><li>Small Marks, Deep Impact</li><li>Build Your Future</li><li>The Trust Bank</li><li>The Time Machine</li><li>The Ripple Effect</li><li>The Garden of Habits</li><li>The Comparison Trap</li></ul><div class="btn-row"><a class="btn pc" href="program-life.html#play"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3-2H9c-.5 1-1.5 2-3 2a4 4 0 0 1 0-8zM8 11v4M6 13h4M15.5 12.5h.01M17.5 14h.01"/></svg> Play here</a><a class="btn ghost" href="games/life-journey/index.html">Open full screen</a></div></div></article>
+<article class="card game-card p-life reveal" id="choice-island"><div class="gc-art" style="background:#1B8FD8"><svg viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="200" cy="140" rx="180" ry="105" fill="#F4D58D"/><path d="M45 140c0-60 70-95 155-95s155 35 155 95-70 90-155 90S45 200 45 140z" fill="#7BC96F"/><path d="M200 50c-15 40 20 60 0 100s15 60 5 80" stroke="#4FB0E6" stroke-width="12" fill="none" stroke-linecap="round"/><g stroke="#fff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"><path d="M90 120Q150 80 200 110T320 120Q300 180 220 190T100 170"/></g><path d="M78 118l24-40 24 40z" fill="#8FA3BF"/><path d="M95 90l7-12 7 12z" fill="#fff"/><circle cx="160" cy="88" r="15" fill="#E8476B"/><path d="M152 86a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 10-8 10s-8-4-8-10z" fill="#fff"/><rect x="300" y="100" width="34" height="24" rx="4" fill="#E9A400"/><circle cx="317" cy="112" r="6" fill="#fff"/><g fill="#3FA34D"><circle cx="250" cy="185" r="10"/><circle cx="270" cy="178" r="12"/></g><g fill="#FF5C8A"><circle cx="246" cy="172" r="4"/><circle cx="268" cy="164" r="4"/></g><ellipse cx="135" cy="175" rx="22" ry="10" fill="#4FB0E6" stroke="#fff" stroke-width="3"/><rect x="225" y="98" width="14" height="30" rx="3" fill="#7B4FD6"/><circle cx="232" cy="96" r="9" fill="#fff" stroke="#7B4FD6" stroke-width="3"/></svg></div><div class="gc-body"><span class="badge">Ages 6–12 · Life Skills</span><h3 style="margin-top:12px;font-size:28px">Choice Island</h3><p>Eight adventures about lying, cheating and unkind behavior. Children read a picture story and make the big choice, then play a mini-game, answer "What would you do?" questions and talk it over with a grown-up. They earn stars and badges along the way.</p><ul class="chips"><li>Lying</li><li>Cheating</li><li>Hurtful words</li><li>Keeping promises</li><li>Honesty and trust</li><li>How actions affect others</li><li>Responsibility</li><li>Fairness and jealousy</li></ul><div class="btn-row"><a class="btn pc" href="games/choice-island/index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3-2H9c-.5 1-1.5 2-3 2a4 4 0 0 1 0-8zM8 11v4M6 13h4M15.5 12.5h.01M17.5 14h.01"/></svg> Play Choice Island</a><a class="btn ghost" href="program-life.html#play">Play inside this page</a></div></div></article>
+</div></div></section>
+<section class="section "><div class="wrap"><div class="sec-head p-quantum"><p class="eyebrow">Try it right now</p><h2>Hands-on labs in your browser</h2><p class="lead">Small interactive experiments, one for each technology program. No sign-up and nothing to install.</p></div><div class="grid g3"><a class="card hover p-ai reveal" href="program-ai.html#demo" style="text-decoration:none;color:inherit"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z"/></svg></div><h3>Teach the AI</h3><p class="muted">Give a computer examples of cats and dogs and watch it learn, then trick it with bad data.</p><span class="link-arrow">Try it now<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card hover p-cyber reveal" href="program-cyber.html#demo" style="text-decoration:none;color:inherit"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></div><h3>Crack the code</h3><p class="muted">Spin a cipher wheel, decode a secret message and spot the phishing scams.</p><span class="link-arrow">Try it now<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="card hover p-quantum reveal" href="program-quantum.html#demo" style="text-decoration:none;color:inherit"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg></div><h3>Qubit Lab</h3><p class="muted">Build a two-qubit circuit, create superposition and entangle two qubits.</p><span class="link-arrow">Try it now<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section>
+<section class="section tint"><div class="wrap"><div class="sec-head p-cyber"><p class="eyebrow">Learning pathways</p><h2>The right challenge at every age</h2><p class="lead">Every program is taught at four levels, so learners can grow with the lab year after year.</p></div><div class="grid g4"><article class="card reveal"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3-2H9c-.5 1-1.5 2-3 2a4 4 0 0 1 0-8zM8 11v4M6 13h4M15.5 12.5h.01M17.5 14h.01"/></svg></div><p class="eyebrow" style="margin-bottom:4px">Ages 8–11</p><h3>Young Explorers</h3><p class="muted">Games, visual learning and interactive activities.</p></article><article class="card reveal"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg></div><p class="eyebrow" style="margin-bottom:4px">Ages 12–14</p><h3>Junior Innovators</h3><p class="muted">Guided experiments and introductory programming.</p></article><article class="card reveal"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5M9 15l-3-3c1-4 4-8 11-9-1 7-5 10-9 11zM15 9h.01"/></svg></div><p class="eyebrow" style="margin-bottom:4px">Ages 15–18</p><h3>Advanced Innovators</h3><p class="muted">Technical projects, programming and problem-solving.</p></article><article class="card reveal"><div class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></div><p class="eyebrow" style="margin-bottom:4px">Ages 18+</p><h3>College Innovators</h3><p class="muted">Advanced laboratories, research and technical workshops.</p></article></div><p style="margin-top:26px"><a class="link-arrow" href="programs.html#pathways">Compare pathways across all programs<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></section>
+<section class="section "><div class="wrap"><div class="split"><div class="reveal"><div class="sec-head p-brand"><p class="eyebrow">Summer camps</p><h2>Camp is where it all comes together</h2><p class="lead">Our commuter camps at the University of Central Arkansas mix guided lessons, team projects and a final showcase.</p></div><div class="btn-row"><a class="btn" href="camps.html">See all camps</a><a class="btn ghost" href="projects.html">Explore 2026 projects</a></div></div>
+<div class="grid" style="gap:16px"><a class="card hover p-ai reveal" href="camp-2026.html" style="text-decoration:none;color:inherit"><span class="badge live"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg> Completed</span><h3 style="margin-top:12px">Summer 2026 · AI Innovators Lab</h3><p class="muted">July 6–9, 2026 · Ages 12–18 · From code to intelligent systems: Python, data, AI projects and a student showcase.</p><span class="link-arrow">Camp recap<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a class="card hover p-quantum reveal" href="camp-2027.html" style="text-decoration:none;color:inherit"><span class="badge soon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg> In planning</span><h3 style="margin-top:12px">Summer 2027 · Quantum-AI Innovators Lab</h3><p class="muted">Artificial intelligence meets quantum computing. Dates to be announced. Join the interest list to hear first.</p><span class="link-arrow">See the plan<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></div></section>
+<section class="section dark"><div class="wrap"><div class="narrow center reveal"><p class="eyebrow" style="color:#FFC566">Our mission</p><p class="quote">“We prepare the next generation through age-appropriate, hands-on learning, encouraging curiosity, critical thinking, creativity, responsible technology use and lifelong learning.”</p><p class="quote-by">Future Innovators Lab</p><div class="btn-row" style="justify-content:center;margin-top:26px"><a class="btn light" href="about.html">About the lab</a></div></div></div></section>
+<section class="section "><div class="wrap"><div class="cta reveal"><div><h2>Help shape the next generation of innovators</h2><p>Families, schools, UCA students and sponsors can all take part.</p></div><div class="btn-row"><a class="btn lg light" href="get-involved.html">Get Involved</a><a class="btn lg outline-light" href="partners.html">Partner with us</a></div></div></div></section>
 
-          <div class="button-group">
-            <a class="btn btn-primary" href="#details">View Camp Details</a>
-            <a class="btn btn-secondary" href="#schedule">See Daily Schedule</a>
-            <a class="btn btn-primary" href="https://securelb.imodules.com/s/1618/bp21/interior.aspx?sid=1618&gid=1&pgid=2561&cid=4945" target="_blank" rel="noopener noreferrer">Register Now</a>
-            <a class="btn btn-primary" href="projects.html">View Summer Camp Projects</a>
-          </div>
-        </div>
-
-        <aside class="hero-card" aria-label="Camp summary">
-          <h3>Camp at a Glance</h3>
-          <div class="info-list">
-            <div class="info-item">
-              <span class="label">Dates</span>
-              <span class="value">July 6–9, 2026</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Daily Time</span>
-              <span class="value">Check-in: 9:00 AM | Check-out: 1:00 PM</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Format</span>
-              <span class="value">Commuter Camp</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Age Range</span>
-              <span class="value">Ages 12-18</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Location</span>
-              <span class="value">Department of Computer Science and Engineering, UCA</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Registration Fee</span>
-              <span class="value">$200</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">About the Camp</h2>
-
-        <div class="about-grid">
-          <div>
-            <p class="section-lead">
-              AI Innovators Lab is a short summer experience that introduces students
-              to the foundations of coding and artificial intelligence in an engaging
-              and an early age coding environment. The camp combines guided instruction,
-              interactive exercises and project-based learning, so students can explore
-              how computers solve problems and how simple AI systems are built.
-            </p>
-
-            <div class="highlight">
-              <strong>Camp Purpose:</strong> To provide instruction in foundational
-              programming and introductory artificial intelligence concepts for young
-              learners through hands-on activities and guided project work, while
-              encouraging curiosity, creativity, and early interest in computing.
-            </div>
-          </div>
-
-          <figure class="about-figure">
-            <img
-              src="assets/AI innovators at UCA camp.png"
-              alt="Students learning programming and AI in a summer camp environment"
-            />
-            <figcaption>
-              Illustrative camp activities include exploring coding, creativity, teamwork, and introductory AI concepts through hands-on activities.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="schedule">
-      <div class="container">
-        <h2 class="section-title">Daily Schedule</h2>
-        <p class="section-lead">
-          The camp follows a four-day progression from coding foundations to guided
-          AI exploration and final student presentation.
-        </p>
-
-        <div class="cards">
-          <div class="card">
-            <h3>Day 1 — July 6</h3>
-            <p><strong>Theme:</strong> Introduction to Programming</p>
-            <ul>
-              <li>Camp welcome and check-in</li>
-              <li>Overview of computers, coding, and problem solving</li>
-              <li>Beginner programming concepts through guided activities</li>
-              <li>Interactive practice and group discussion</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Day 2 — July 7</h3>
-            <p><strong>Theme:</strong> Data and Patterns</p>
-            <ul>
-              <li>Introduction to data, examples, and simple patterns</li>
-              <li>How computers use information to make decisions</li>
-              <li>Hands-on learning with beginner-friendly exercises</li>
-              <li>Team-based activities and guided exploration</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Day 3 — July 8</h3>
-            <p><strong>Theme:</strong> Beginner AI Project Work</p>
-            <ul>
-              <li>Introduction to a simple AI-based activity or model</li>
-              <li>Team project planning and guided development</li>
-              <li>Practice with coding, testing, and refinement</li>
-              <li>Preparation for final presentation</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Day 4 — July 9</h3>
-            <p><strong>Theme:</strong> Project Showcase and Celebration</p>
-            <ul>
-              <li>Final project completion and review</li>
-              <li>Student team presentations</li>
-              <li>AI Showcase activity</li>
-              <li>Camp wrap-up and recognition</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="details">
-      <div class="container">
-        <h2 class="section-title">Camp Details</h2>
-        <div class="two-col">
-          <div class="card">
-            <h3>Who Should Attend?</h3>
-            <p>
-              This camp is intended for students ages 12-18 who are curious about
-              computers, coding, creativity, and how intelligent technologies work.
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>Camp Format</h3>
-            <p>
-              This is a commuter camp. Students will check in each day at 9:00 AM
-              and check out at 1:00 PM.
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>Location</h3>
-            <p>
-              Department of Computer Science and Engineering<br />
-              University of Central Arkansas
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>Staffing</h3>
-            <p>
-              The camp is expected to be supported by 3 volunteers/staff members.
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>Registration</h3>
-            <p>
-              Registration fee: <strong>$200</strong><br />
-              Complete the registration form here:
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCb3eFkvSye7BJRYMBgHBfo_9KDTO7Vc9V9vSa7oKRMsEgfg/viewform?usp=header" target="_blank" rel="noopener noreferrer">
-                Google Form Registration
-              </a>
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>What Students Gain</h3>
-            <ul>
-              <li>Computational thinking</li>
-              <li>Basic programming confidence</li>
-              <li>Problem-solving and teamwork</li>
-              <li>Early exposure to AI concepts</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title">Contact</h2>
-        <div class="highlight">
-          <p style="margin-top: 0;">
-            For questions about the camp, schedule, or participation, please contact the camp organizer.
-          </p>
-          <p style="margin-bottom: 0;">
-            <strong>Organizer:</strong> Md Jobair Hossain Faruk<br />
-            <strong>Department:</strong> Computer Science and Engineering<br />
-            <strong>University:</strong> University of Central Arkansas<br />
-            <strong>Email:</strong>
-            <a href="mailto:mhossainfaruk@uca.edu">mhossainfaruk@uca.edu</a><br />
-            <strong>Website:</strong>
-            <a href="http://jobair-hossain.github.io/AI-Innovators-Lab">
-              jobair-hossain.github.io/AI-Innovators-Lab
-            </a>
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-note">
-      <div>© 2026 AI Innovators Lab, University of Central Arkansas</div>
-      <div>Learn to Code. Think with AI. Create the Future.</div>
-    </div>
-  </footer>
+</main>
+<footer class="site-foot"><div class="wrap"><div class="foot-grid">
+<div><a class="brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E6BFF"/><stop offset="1" stop-color="#7357FF"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgf)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-opacity=".6"><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(-32 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(32 24 24)"/></g><path d="M24 14.5l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#FFC23D"/><circle cx="38.2" cy="15.6" r="2.7" fill="#4BE3A3"/><circle cx="9.8" cy="32.4" r="2.2" fill="#6FD3FF"/></svg><span><b>Future Innovators Lab</b><small>From Curiosity to Innovation</small></span></a>
+<p style="margin-top:16px;max-width:380px">An education and outreach initiative preparing young people through hands-on learning in AI, cybersecurity, quantum computing and life skills.</p>
+<p>Department of Computer Science and Engineering<br>University of Central Arkansas, Conway, Arkansas</p></div>
+<div><h4>Programs</h4><ul><li><a href="program-ai.html">Artificial Intelligence</a></li><li><a href="program-cyber.html">Cybersecurity</a></li><li><a href="program-quantum.html">Quantum Computing</a></li><li><a href="program-life.html">Life Skills</a></li><li><a href="games/choice-island/index.html">Choice Island</a></li></ul></div>
+<div><h4>Camps and learning</h4><ul><li><a href="camps.html">Summer Camps</a></li><li><a href="camp-2026.html">Summer 2026</a></li><li><a href="camp-2027.html">Summer 2027</a></li><li><a href="resources.html">Learning Resources</a></li><li><a href="projects.html">Student Projects</a></li></ul></div>
+<div><h4>The lab</h4><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="partners.html">Partners and Sponsors</a></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="get-involved.html#contact">Contact</a></li></ul></div>
+</div><div class="foot-base"><span>© <span data-year>2026</span> Future Innovators Lab · University of Central Arkansas</span><span>No accounts, no tracking. Game progress stays in your own browser.</span></div></div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>
