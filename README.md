@@ -48,12 +48,12 @@ All links are relative, so the site works under any repository name or a custom 
 - **Changes that touch every page** (menu, footer, program data, team, resources, projects): edit `_tools/build_pages.py`, then run `python3 _tools/build_pages.py` from the repository root. This rewrites all pages, so keep content edits in that file once you start using it.
 - **Contact email:** set in `_tools/build_pages.py` (`EMAIL`) and `assets/site.js` (`LAB_EMAIL`).
 - **Name and slogan:** `LAB` and `SLOGAN` at the top of `_tools/build_pages.py`.
-- **Team:** `DIRECTOR` and `MENTORS` in `_tools/build_pages.py`. To show a photo instead of initials, put the image in `assets/img/team/` and set `photo='assets/img/team/name.jpg'`. Volunteers: copy the commented card template in `team.html`.
+- **Team:** `DIRECTOR` and `MENTORS` in `_tools/build_pages.py`. Photos are in `assets/img/team/` (square, about 440×440 pixels); set `photo=''` to show initials instead. Volunteers: copy the commented card template in `team.html`.
 - **Resources:** the `RES` list in `_tools/build_pages.py`. Entries ending in `True` appear under "Our resources", the rest under "External resources".
 
 ## Visitor counter and visitor insights
 
-The home page banner and every footer show live **visitors** (each browser counted once) and **page views**. These totals use the free [Abacus](https://abacus.jasoncameron.dev) counter: no account, no cookies, only the totals are stored. The counter name is `COUNTER.ns` in `assets/site.js`. Visits from your own computer (localhost) go to a separate `-dev` counter.
+The home page banner and every footer show live **visitors** (each browser counted once) and **page views**. These totals use the free [Abacus](https://abacus.jasoncameron.dev) counter: no account, no cookies, only the totals are stored. The counter name is `COUNTER.ns` in `assets/site.js`. When you preview the site on your own computer (localhost), it only reads the real counts and never adds to them.
 
 ### Countries and US states
 
@@ -65,7 +65,7 @@ Clicking the counter opens **Visitor insights**: visitors by country with flags,
 
 To refresh right away, open the repository's **Actions** tab, choose **Update visitor stats** and click **Run workflow**. GitHub pauses scheduled workflows in repositories with no activity for 60 days. If the locations stop updating, open the Actions tab and re-enable the workflow.
 
-IP addresses, cities and names are never stored. On your own computer (localhost), the panel shows clearly labeled sample data until real locations exist.
+IP addresses, cities and names are never stored. Every number in the panel is real.
 
 ## Notes
 

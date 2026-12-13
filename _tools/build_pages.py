@@ -145,11 +145,12 @@ def footer():
 <p class="foot-desc">An education and outreach initiative preparing young people through hands-on learning in AI, cybersecurity, quantum computing and life skills.</p>
 <a class="foot-parent" href="{QSHIELD}" target="_blank" rel="noopener">{icon("shield")}<span><small>An initiative of the</small><b>Q-SHIELD Lab</b></span>{icon("ext")}</a>
 <ul class="foot-contact"><li>{icon("pin")}<span>Department of Computer Science and Engineering<br>University of Central Arkansas, Conway, Arkansas</span></li><li>{icon("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>
-{VISITS.replace("{cls}", " foot-visits")}</div>
+</div>
 {col('Programs', L(('Artificial Intelligence', 'program-ai.html'), ('Cybersecurity', 'program-cyber.html'), ('Quantum Computing', 'program-quantum.html'), ('Life Skills', 'program-life.html'), ('Choice Island', 'games/choice-island/index.html')))}
 {col('Camps and learning', L(('Summer Camps', 'camps.html'), ('Summer 2026', 'camp-2026.html'), ('Summer 2027', 'camp-2027.html'), ('Learning Resources', 'resources.html'), ('Student Projects', 'projects.html')))}
 {col('The lab', L(('About Us', 'about.html'), ('Our Team', 'team.html'), ('Partners and Sponsors', 'partners.html'), ('Get Involved', 'get-involved.html')) + [('Q-SHIELD Lab ↗', QSHIELD, ' target="_blank" rel="noopener"')])}
-</div><div class="foot-base"><span>© <span data-year>2026</span> Quantum-AI Innovators Lab · A <a href="{QSHIELD}" target="_blank" rel="noopener">Q-SHIELD Lab</a> initiative · University of Central Arkansas</span><span class="foot-base-r"><span>No accounts or cookies. Visits are counted anonymously by country.</span><a class="to-top" href="#main">Back to top{icon("arrow")}</a></span></div></div></footer>'''
+<div class="foot-stats">{VISITS.replace("{cls}", " foot-visits")}<p>No accounts or cookies. Visits are counted anonymously by country.</p></div>
+</div><div class="foot-base"><span>© <span data-year>2026</span> Quantum-AI Innovators Lab · A <a href="{QSHIELD}" target="_blank" rel="noopener">Q-SHIELD Lab</a> initiative · University of Central Arkansas</span><a class="to-top" href="#main">Back to top{icon("arrow")}</a></div></div></footer>'''
 
 def page(fname, title, desc, body, cur=None):
     cur = cur or fname
@@ -567,7 +568,7 @@ def projects():
     page('projects.html', 'Student Projects', 'AI and machine-learning student projects from the Quantum-AI Innovators Lab summer camp, with datasets and guided Google Colab notebooks.', body)
 
 DIRECTOR = dict(
-    name='Md Jobair Hossain Faruk, Ph.D.', initials='JF', photo='',   # photo: e.g. 'assets/img/team/faruk.jpg'
+    name='Md Jobair Hossain Faruk, Ph.D.', initials='JF', photo='assets/img/team/faruk.jpg',
     title='Assistant Professor', role='Founder and Director',
     dept='Department of Computer Science and Engineering, University of Central Arkansas',
     bio='Founded the Quantum-AI Innovators Lab to bring hands-on learning in AI, cybersecurity, quantum computing and life skills to young people. Organized the 2026 AI Innovators Lab summer camp and also leads the Q-SHIELD research lab.',
@@ -577,24 +578,25 @@ DIRECTOR = dict(
 
 # Faculty mentors. Source: UCA Department of Computer Science and Engineering faculty pages (December 2026).
 MENTORS = [
-    dict(name='Jonathan Baarsch, Ph.D.', initials='JB', photo='', title='Lecturer I', cls='p-ai',
+    dict(name='Jonathan Baarsch, Ph.D.', initials='JB', photo='assets/img/team/baarsch.jpg', title='Lecturer I', cls='p-ai',
          research='Computer Science Education',
          edu=['Ph.D. in English Literature, University of Wisconsin–Madison', 'M.S. in Computer Systems Technology, Louisiana State University Shreveport', 'M.A. in Humanities, University of Chicago', 'B.A. in Literature, Claremont McKenna College'],
          note='', profile='https://uca.edu/cse/facultystaff/jonathan-baarsch/'),
-    dict(name='Vamsi Paruchuri, Ph.D.', initials='VP', photo='', title='Professor', cls='p-quantum',
+    dict(name='Vamsi Paruchuri, Ph.D.', initials='VP', photo='assets/img/team/paruchuri.jpg', title='Professor', cls='p-quantum',
          research='AI-integrated cybersecurity, cyber-physical systems, intelligent transportation systems, networking and privacy-preserving systems',
          edu=['Ph.D. in Computer Science, Louisiana State University', 'M.S. in Electrical Engineering, The Ohio State University', 'B.S. in Electronics and Communications Engineering, Sri Venkateswara University, India'],
          note="Has led NSF-supported initiatives and established Arkansas's first NSF Computer Science REU site.",
          profile='https://uca.edu/cse/facultystaff/vamsi-paruchuri/'),
-    dict(name='Sharif Ullah, Ph.D.', initials='SU', photo='', title='Assistant Professor', cls='p-cyber',
+    dict(name='Sharif Ullah, Ph.D.', initials='SU', photo='assets/img/team/ullah.jpg', title='Assistant Professor', cls='p-cyber',
          research='Cybersecurity, cyber threat analysis, anomaly detection, adversarial behavior analysis, industrial internet of things (IIoT)',
          edu=['Ph.D. in Electrical and Computer Engineering, Old Dominion University', 'M.Sc. in Applied Physics, Electronics and Communication Engineering, University of Dhaka', 'B.Sc. in Applied Physics, Electronics and Communication Engineering, University of Dhaka'],
          note='', profile='https://uca.edu/cse/facultystaff/sharif-ullah/'),
 ]
 
 def avatar(p):
-    inner = f'<img src="{p["photo"]}" alt="">' if p['photo'] else p['initials']
-    return f'<div class="avatar" aria-hidden="true">{inner}</div>'
+    if p['photo']:
+        return f'<div class="avatar photo"><img src="{p["photo"]}" alt="Photo of {p["name"].split(",")[0]}" width="440" height="440" loading="lazy"></div>'
+    return f'<div class="avatar" aria-hidden="true">{p["initials"]}</div>'
 
 def team():
     d = DIRECTOR
@@ -614,7 +616,7 @@ def team():
     rc = ''.join(f'<article class="card reveal p-cyber"><div class="tile">{icon(i)}</div><h3>{t}</h3><p class="muted">{x}</p></article>' for i, t, x in roles)
     body = hero('Our team', 'The people behind the lab', 'Faculty, mentors and volunteers who make every camp and workshop possible.', [('Our Team', None)]) + \
     sec(head('Lab leadership', 'Founder and Director', cls='p-ai') + director) + \
-    sec(head('Faculty mentors', 'Our mentors', 'Faculty from the UCA Department of Computer Science and Engineering who guide our programs and students.', cls='p-quantum') + f'<div class="grid g3">{cards}</div><p class="muted" style="margin-top:22px;font-size:14px">Titles, degrees and research interests are from the faculty profiles on the UCA Department of Computer Science and Engineering website.</p>', 'tint') + \
+    sec(head('Faculty mentors', 'Our mentors', 'Faculty from the UCA Department of Computer Science and Engineering who guide our programs and students.', cls='p-quantum') + f'<div class="grid g3">{cards}</div><p class="muted" style="margin-top:22px;font-size:14px">Photos, titles, degrees and research interests are from the faculty profiles on the UCA Department of Computer Science and Engineering website.</p>', 'tint') + \
     sec(head('Volunteers', 'Camp volunteers and student mentors', 'Our camps are also supported by volunteer staff and UCA student mentors.', cls='p-cyber') + f'''<div class="grid g3">
 <!-- To add a volunteer or student mentor, copy this card and fill it in:
 <article class="card person-card p-cyber"><div class="avatar" aria-hidden="true">AB</div><h3>Full Name</h3><p class="role">Student Mentor</p><p class="muted">One or two sentences about them.</p></article>

@@ -224,10 +224,9 @@
   const vBoxes = $$('[data-visits]');
   if (vBoxes.length && window.fetch) {
     const local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
-    const ns = COUNTER.ns + (local ? '-dev' : '');
-    let demo = false;   // on your own computer, sample data is shown if no real locations exist yet
+    const ns = COUNTER.ns;   // on your own computer (localhost) the real counts are only read, never added to
     const store = (k, v) => { try { const o = localStorage.getItem(k); if (v !== undefined) localStorage.setItem(k, v); return o; } catch (e) { return '1'; } };
-    const seen = !!store('qail-seen', '1');
+    const seen = local || !!store('qail-seen', '1');
     const call = (op, key) => fetch(`${COUNTER.api}/${op}/${ns}/${key}`)
       .then(r => r.ok ? r.json() : null).then(j => j && typeof j.value === 'number' ? j.value : null).catch(() => null);
     const fmt = n => n.toLocaleString('en-US');
@@ -245,7 +244,6 @@
     const names = (() => { try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; } })();
     const cname = c => (names && names.of(c)) || c;
     const flag = c => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : '🌐';
-    const SAMPLE = { countries: { US: 42, BD: 9, IN: 6, CA: 4, GB: 3, DE: 2, MY: 2, NG: 1, AU: 1, JP: 1 }, states: { AR: 24, TX: 5, CA: 3, NY: 2, TN: 2, MO: 1, OK: 1, GA: 1, FL: 1, IL: 1, WA: 1 }, continents: { NA: 46, AS: 18, EU: 5, AF: 1, OC: 1 } };
 
     // add this browser's approximate location once
     const recordGeo = () => {
@@ -262,7 +260,7 @@
       }).catch(() => {});
     };
     const loadGeo = () => fetch(STATS_URL).then(r => r.ok ? r.json() : null).catch(() => null)
-      .then(g => (g && sum(g.countries)) || !local ? g : (demo = true, SAMPLE));
+
 
     let totals = { v: null, p: null }, geo = null;
     const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
@@ -291,16 +289,16 @@
       const tiles = Object.entries(GRID).map(([s, [r, c]]) => { const n = (geo.states || {})[s] || 0; return `<button type="button" class="vd-st l${level(n)}" style="grid-row:${r + 1};grid-column:${c + 1}" data-st="${s}" aria-label="${STATES[s]}: ${n} visitor${n === 1 ? '' : 's'}">${s}</button>`; }).join('');
       const topS = S.slice(0, 6).map(([s, n]) => `<li data-st="${s}"><span>${STATES[s]}</span><span class="vd-bar"><i style="width:${(n / maxS * 100).toFixed(1)}%"></i></span><b>${fmt(n)}</b></li>`).join('');
       dlg.innerHTML = `<div class="vd-in">
-<div class="vd-head"><div><p class="eyebrow"><span class="live" aria-hidden="true"></span>${demo ? 'Sample data · preview on your computer' : 'Live statistics'}</p><h2 id="vdTitle">Visitor insights</h2><p class="muted">Locations updated ${now} (every 3 hours). They are approximate and counted once per visitor.</p></div><button type="button" class="icon-btn vd-close" aria-label="Close">✕</button></div>
+<div class="vd-head"><div><p class="eyebrow"><span class="live" aria-hidden="true"></span>Live statistics</p><h2 id="vdTitle">Visitor insights</h2><p class="muted">Locations updated ${now} (every 3 hours). They are approximate and counted once per visitor.</p></div><button type="button" class="icon-btn vd-close" aria-label="Close">✕</button></div>
 <div class="vd-kpis">${tile('Visitors', totals.v, 'unique browsers', 'p-ai')}${tile('Page views', totals.p, 'all pages', 'p-quantum')}${tile('Countries', C.length, 'and territories', 'p-cyber')}${tile('US states', S.length, 'of 50 + DC', 'p-life')}</div>
 <div class="vd-tabs" role="tablist" aria-label="Visitor locations"><button role="tab" id="vdt-w" aria-controls="vdp-w" aria-selected="true">🌍 World</button><button role="tab" id="vdt-u" aria-controls="vdp-u" aria-selected="false" tabindex="-1">🇺🇸 United States</button></div>
 <section class="vd-panel" role="tabpanel" id="vdp-w" aria-labelledby="vdt-w">
 ${K.length ? `<div class="vd-cont"><div class="vd-stack" aria-hidden="true">${cont}</div><ul>${contKey}</ul></div>` : ''}
-${C.length ? `<ol class="vd-list">${rows}</ol>${C.length > 8 ? `<button type="button" class="btn sm ghost vd-all">Show all ${C.length} countries</button>` : ''}` : '<p class="muted">No locations recorded yet.</p>'}
+${C.length ? `<ol class="vd-list">${rows}</ol>${C.length > 8 ? `<button type="button" class="btn sm ghost vd-all">Show all ${C.length} countries</button>` : ''}` : '<p class="vd-empty">Visitor locations are gathered every 3 hours. The first countries will appear here after the next update.</p>'}
 </section>
 <section class="vd-panel" role="tabpanel" id="vdp-u" aria-labelledby="vdt-u" hidden>
 <div class="vd-us"><div class="vd-map-wrap"><div class="vd-map">${tiles}</div><div class="vd-legend"><span>Fewer</span>${[1, 2, 3, 4, 5].map(l => `<i class="l${l}"></i>`).join('')}<span>More</span></div></div>
-<div class="vd-side"><div class="vd-detail" aria-live="polite"><p class="muted">Hover over or tap a state to see its visitors.</p></div><h3>Top states</h3>${S.length ? `<ol class="vd-top">${topS}</ol>` : '<p class="muted">No states recorded yet.</p>'}</div></div>
+<div class="vd-side"><div class="vd-detail" aria-live="polite"><p class="muted">Hover over or tap a state to see its visitors.</p></div><h3>Top states</h3>${S.length ? `<ol class="vd-top">${topS}</ol>` : '<p class="vd-empty">No US states recorded yet.</p>'}</div></div>
 </section>
 <p class="vd-foot muted">Counted anonymously: only the country, continent and US state of each new visitor are kept, never IP addresses or names.</p></div>`;
       const tabs = $$('[role=tab]', dlg);
@@ -321,18 +319,17 @@ ${C.length ? `<ol class="vd-list">${rows}</ol>${C.length > 8 ? `<button type="bu
     };
     const open = () => { if (!geo) return; renderDialog(); document.documentElement.classList.add('vd-open'); dlg.showModal(); };
 
-    Promise.all([call(seen ? 'get' : 'hit', 'visitors'), call('hit', 'pageviews'), recordGeo().then(loadGeo)]).then(([v, p, g]) => {
+    Promise.all([call(seen ? 'get' : 'hit', 'visitors'), call(local ? 'get' : 'hit', 'pageviews'), recordGeo().then(loadGeo)]).then(([v, p, g]) => {
       totals = { v, p };
-      geo = g && sum(g.countries) ? { countries: g.countries || {}, states: g.states || {}, continents: g.continents || {}, updated: g.updated } : null;
-      if (v == null && p == null && !geo) return;
-      if (geo) buildDialog();
+      geo = { countries: (g && g.countries) || {}, states: (g && g.states) || {}, continents: (g && g.continents) || {}, updated: g && g.updated };
+      if (v == null && p == null) return;
+      buildDialog();
       vBoxes.forEach(box => {
         $$('[data-v]', box).forEach(el => {
-          const k = el.dataset.v, n = k === 'visitors' ? v : k === 'pageviews' ? p : k === 'countries' && geo ? Object.keys(geo.countries).length : null;
+          const k = el.dataset.v, n = k === 'visitors' ? v : k === 'pageviews' ? p : k === 'countries' && Object.keys(geo.countries).length ? Object.keys(geo.countries).length : null;
           if (n != null) { roll(el, n); el.closest('.v-item').hidden = false; } else el.closest('.v-item').hidden = true;
         });
-        if (geo) { box.classList.add('has-geo'); box.addEventListener('click', open); }
-        else { box.setAttribute('aria-disabled', 'true'); box.tabIndex = -1; }
+        box.classList.add('has-geo'); box.addEventListener('click', open);
         box.hidden = false;
       });
     });

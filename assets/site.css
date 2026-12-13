@@ -540,3 +540,19 @@ html.vd-open{overflow:hidden}
 .vd-top li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 36px;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;cursor:pointer;font-size:14.5px;font-weight:600}
 .vd-top li:hover,.vd-top li.sel{background:color-mix(in srgb,var(--ai) 9%,transparent)}
 .vd-foot{font-size:13px;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+
+/* ===== v6: footer stats row, one-line base, photos ===== */
+.foot-stats{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:22px;border-top:1px solid #22386A}
+.foot-stats p{margin:0;font-size:13.5px;color:#9FB0D6}
+.foot-stats .visits{margin:0}
+@media(max-width:1020px){.foot-stats{grid-column:1/-1}}
+.foot-base{flex-wrap:nowrap}
+.foot-base>span{min-width:0}
+@media(max-width:760px){.foot-base{flex-wrap:wrap}}
+.avatar.photo{background:var(--bg2);padding:0;overflow:hidden;box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--pc) 55%,transparent)}
+.avatar.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .avatar.photo img{transform:scale(1.06)}
+.person-card .avatar.photo{width:96px;height:96px;border-radius:24px}
+.director .avatar.photo{width:140px;height:140px;border-radius:32px}
+.vd-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--ink2);margin:0 0 6px}
+@media(min-width:1021px){.foot-grid{grid-template-rows:auto 1fr}.foot-about{grid-row:span 2}.foot-stats{align-self:start}}
