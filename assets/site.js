@@ -223,7 +223,8 @@
   const STATS_URL = 'https://raw.githubusercontent.com/jobair-hossain/QAI-Innovators-Lab/stats/visitor-stats.json';
   const vBoxes = $$('[data-visits]');
   if (vBoxes.length && window.fetch) {
-    const local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+    const bot = navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|monitor|checker/i.test(navigator.userAgent);
+    const local = bot || /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
     const ns = COUNTER.ns;   // on your own computer (localhost) the real counts are only read, never added to
     const store = (k, v) => { try { const o = localStorage.getItem(k); if (v !== undefined) localStorage.setItem(k, v); return o; } catch (e) { return '1'; } };
     const seen = local || !!store('qail-seen', '1');
@@ -300,7 +301,7 @@ ${C.length ? `<ol class="vd-list">${rows}</ol>${C.length > 8 ? `<button type="bu
 <div class="vd-us"><div class="vd-map-wrap"><div class="vd-map">${tiles}</div><div class="vd-legend"><span>Fewer</span>${[1, 2, 3, 4, 5].map(l => `<i class="l${l}"></i>`).join('')}<span>More</span></div></div>
 <div class="vd-side"><div class="vd-detail" aria-live="polite"><p class="muted">Hover over or tap a state to see its visitors.</p></div><h3>Top states</h3>${S.length ? `<ol class="vd-top">${topS}</ol>` : '<p class="vd-empty">No US states recorded yet.</p>'}</div></div>
 </section>
-<p class="vd-foot muted">Counted anonymously: only the country, continent and US state of each new visitor are kept, never IP addresses or names.</p></div>`;
+<p class="vd-foot muted">Search engines and other automated visitors are not counted. Counted anonymously: only the country, continent and US state of each new visitor are kept, never IP addresses or names.</p></div>`;
       const tabs = $$('[role=tab]', dlg);
       const pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls'), dlg).hidden = !on; }); };
       tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); });

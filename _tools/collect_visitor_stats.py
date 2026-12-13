@@ -62,13 +62,14 @@ def collect(prefix, codes):
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else 'visitor-stats.json'
+    # Locations first and totals last, so the totals are never smaller than the location counts
+    countries = collect('c', COUNTRIES)
+    states = collect('s', STATES)
+    continents = collect('k', CONTINENTS)
     stats = {
         'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'visitors': get('visitors'),
-        'pageviews': get('pageviews'),
-        'continents': collect('k', CONTINENTS),
-        'states': collect('s', STATES),
-        'countries': collect('c', COUNTRIES),
+        'countries': countries, 'states': states, 'continents': continents,
+        'visitors': get('visitors'), 'pageviews': get('pageviews'),
     }
     with open(path, 'w') as f:
         json.dump(stats, f, indent=1)
