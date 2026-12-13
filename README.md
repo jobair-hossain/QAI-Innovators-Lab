@@ -55,33 +55,17 @@ All links are relative, so the site works under any repository name or a custom 
 
 The home page banner and every footer show live **visitors** (each browser counted once) and **page views**. These totals use the free [Abacus](https://abacus.jasoncameron.dev) counter: no account, no cookies, only the totals are stored. The counter name is `COUNTER.ns` in `assets/site.js`. Visits from your own computer (localhost) go to a separate `-dev` counter.
 
-### Turn on countries and US states (one-time, about 5 minutes)
+### Countries and US states
 
-Clicking the counter opens **Visitor insights**: visitors by country with flags, a continent bar, and an interactive United States map with visitors per state. Location counts need a small free database that you own:
+Clicking the counter opens **Visitor insights**: visitors by country with flags, a continent bar, and an interactive United States map with visitors per state. It runs entirely on free services and this GitHub repository, with no account or setup:
 
-1. Open [console.firebase.google.com](https://console.firebase.google.com), sign in with your Google account and click **Create a project** (for example `qai-innovators-lab`). Google Analytics can be turned off.
-2. In the left menu choose **Build → Realtime Database → Create database**. Pick **United States**, then **Start in locked mode**.
-3. Open the **Rules** tab, replace everything with the rules below and click **Publish**. They let anyone read the counts and only ever add 1 to them.
-4. Copy the database address shown at the top of the **Data** tab (it looks like `https://qai-innovators-lab-default-rtdb.firebaseio.com`) and paste it into `GEO_DB` near the visitor-counter section of `assets/site.js`. Commit the change.
+1. When someone visits for the first time, their browser asks [geojs.io](https://www.geojs.io) for its approximate country, continent and US state, and adds 1 to a matching counter (for example `geo-c-US`, `geo-k-NA`, `geo-s-AR`) on the same Abacus counter service.
+2. Every 3 hours (and after every push to `main`), the GitHub workflow `.github/workflows/visitor-stats.yml` runs `_tools/collect_visitor_stats.py`. It reads all the counters and saves the results as `visitor-stats.json` on the `stats` branch. That branch holds only this one file and is replaced each time, so your site's history stays clean.
+3. The website reads that file (`STATS_URL` in `assets/site.js`), so new locations appear within about 3 hours.
 
-```json
-{
-  "rules": {
-    "qail": {
-      ".read": true,
-      "$group": {
-        ".validate": "$group === 'countries' || $group === 'states' || $group === 'continents'",
-        "$code": {
-          ".write": true,
-          ".validate": "$code.matches(/^[A-Z]{2}$/) && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
-        }
-      }
-    }
-  }
-}
-```
+To refresh right away, open the repository's **Actions** tab, choose **Update visitor stats** and click **Run workflow**. GitHub pauses scheduled workflows in repositories with no activity for 60 days. If the locations stop updating, open the Actions tab and re-enable the workflow.
 
-How it works: when a new visitor arrives, the site asks [geojs.io](https://www.geojs.io) for the approximate country, continent and US state, then adds 1 to those three counts. IP addresses, cities and names are never stored. Until `GEO_DB` is set, only the totals are shown. On your own computer the panel shows clearly labeled sample data so you can preview it.
+IP addresses, cities and names are never stored. On your own computer (localhost), the panel shows clearly labeled sample data until real locations exist.
 
 ## Notes
 

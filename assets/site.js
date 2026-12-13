@@ -215,17 +215,17 @@
 
   /* ---------- visitor counter and visitor insights ----------
      Totals: the free Abacus counter (abacus.jasoncameron.dev), no account needed.
-     Countries and US states: a free Firebase Realtime Database that you create (see README, "Visitor insights").
-       Paste its URL into GEO_DB below. Until then, only the totals are shown.
-     A new visitor's approximate location (country, continent, US state) comes from get.geojs.io and is added
-     to the counts once per browser. No IP addresses, cities, cookies or personal data are stored. */
+     Locations: a new visitor's approximate country, continent and US state (from get.geojs.io) add 1 to
+       counters on the same service, once per browser. No IP addresses, cities, cookies or personal data are kept.
+     Every 3 hours the GitHub workflow .github/workflows/visitor-stats.yml gathers those counts into
+     visitor-stats.json on this repository's "stats" branch, which the Visitor insights panel reads (STATS_URL). */
   const COUNTER = { api: 'https://abacus.jasoncameron.dev', ns: 'uca-quantum-ai-innovators-lab' };
-  const GEO_DB = '';   // for example 'https://qai-innovators-lab-default-rtdb.firebaseio.com'
+  const STATS_URL = 'https://raw.githubusercontent.com/jobair-hossain/QAI-Innovators-Lab/stats/visitor-stats.json';
   const vBoxes = $$('[data-visits]');
   if (vBoxes.length && window.fetch) {
     const local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
     const ns = COUNTER.ns + (local ? '-dev' : '');
-    const demo = local && !GEO_DB;   // sample data, only on your own computer, so you can preview the panel
+    let demo = false;   // on your own computer, sample data is shown if no real locations exist yet
     const store = (k, v) => { try { const o = localStorage.getItem(k); if (v !== undefined) localStorage.setItem(k, v); return o; } catch (e) { return '1'; } };
     const seen = !!store('qail-seen', '1');
     const call = (op, key) => fetch(`${COUNTER.api}/${op}/${ns}/${key}`)
@@ -249,20 +249,20 @@
 
     // add this browser's approximate location once
     const recordGeo = () => {
-      if (!GEO_DB || local || store('qail-geo')) return Promise.resolve();
+      if (local || store('qail-geo')) return Promise.resolve();
       store('qail-geo', '1');
       return fetch('https://get.geojs.io/v1/ip/geo.json').then(r => r.json()).then(g => {
-        const inc = path => fetch(`${GEO_DB}/qail/${path}.json`, { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) }).catch(() => {});
         const cc = (g.country_code || '').toUpperCase(), ct = (g.continent_code || '').toUpperCase();
         const jobs = [];
-        if (/^[A-Z]{2}$/.test(cc)) jobs.push(inc('countries/' + cc));
-        if (CONT[ct]) jobs.push(inc('continents/' + ct));
+        if (/^[A-Z]{2}$/.test(cc)) jobs.push(call('hit', 'geo-c-' + cc));
+        if (CONT[ct]) jobs.push(call('hit', 'geo-k-' + ct));
         const st = cc === 'US' && Object.keys(STATES).find(k => STATES[k] === g.region);
-        if (st) jobs.push(inc('states/' + st));
+        if (st) jobs.push(call('hit', 'geo-s-' + st));
         return Promise.all(jobs);
       }).catch(() => {});
     };
-    const loadGeo = () => demo ? Promise.resolve(SAMPLE) : GEO_DB ? fetch(`${GEO_DB}/qail.json`).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+    const loadGeo = () => fetch(STATS_URL).then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(g => (g && sum(g.countries)) || !local ? g : (demo = true, SAMPLE));
 
     let totals = { v: null, p: null }, geo = null;
     const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
@@ -282,7 +282,8 @@
       const C = sorted(geo.countries), S = sorted(geo.states), K = sorted(geo.continents);
       const cTot = sum(geo.countries) || 1, sTot = sum(geo.states) || 1, kTot = sum(geo.continents) || 1;
       const maxS = S.length ? S[0][1] : 1, maxC = C.length ? C[0][1] : 1;
-      const now = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      const ago = geo.updated ? Math.max(0, Math.round((Date.now() - Date.parse(geo.updated)) / 60000)) : null;
+      const now = ago == null ? 'recently' : ago < 2 ? 'just now' : ago < 90 ? ago + ' minutes ago' : Math.round(ago / 60) + ' hours ago';
       const rows = C.map(([c, n], i) => `<li class="vd-row${i >= 8 ? ' more' : ''}" data-cc="${c}" tabindex="0"><span class="vd-flag" aria-hidden="true">${flag(c)}</span><span class="vd-name">${cname(c)}${c === 'US' ? '<small>See states</small>' : ''}</span><span class="vd-bar"><i style="width:${(n / maxC * 100).toFixed(1)}%"></i></span><b>${fmt(n)}</b><span class="vd-pct">${Math.round(n / cTot * 100)}%</span></li>`).join('');
       const cont = K.map(([k, n]) => `<span class="vd-seg" style="flex:${n};background:${CONT_COL[k]}" title="${CONT[k]}: ${fmt(n)} (${Math.round(n / kTot * 100)}%)"></span>`).join('');
       const contKey = K.map(([k, n]) => `<li><i style="background:${CONT_COL[k]}"></i>${CONT[k]} <b>${Math.round(n / kTot * 100)}%</b></li>`).join('');
@@ -290,7 +291,7 @@
       const tiles = Object.entries(GRID).map(([s, [r, c]]) => { const n = (geo.states || {})[s] || 0; return `<button type="button" class="vd-st l${level(n)}" style="grid-row:${r + 1};grid-column:${c + 1}" data-st="${s}" aria-label="${STATES[s]}: ${n} visitor${n === 1 ? '' : 's'}">${s}</button>`; }).join('');
       const topS = S.slice(0, 6).map(([s, n]) => `<li data-st="${s}"><span>${STATES[s]}</span><span class="vd-bar"><i style="width:${(n / maxS * 100).toFixed(1)}%"></i></span><b>${fmt(n)}</b></li>`).join('');
       dlg.innerHTML = `<div class="vd-in">
-<div class="vd-head"><div><p class="eyebrow"><span class="live" aria-hidden="true"></span>${demo ? 'Sample data · preview on your computer' : 'Live statistics'}</p><h2 id="vdTitle">Visitor insights</h2><p class="muted">Updated ${now}. Locations are approximate and counted once per visitor.</p></div><button type="button" class="icon-btn vd-close" aria-label="Close">✕</button></div>
+<div class="vd-head"><div><p class="eyebrow"><span class="live" aria-hidden="true"></span>${demo ? 'Sample data · preview on your computer' : 'Live statistics'}</p><h2 id="vdTitle">Visitor insights</h2><p class="muted">Locations updated ${now} (every 3 hours). They are approximate and counted once per visitor.</p></div><button type="button" class="icon-btn vd-close" aria-label="Close">✕</button></div>
 <div class="vd-kpis">${tile('Visitors', totals.v, 'unique browsers', 'p-ai')}${tile('Page views', totals.p, 'all pages', 'p-quantum')}${tile('Countries', C.length, 'and territories', 'p-cyber')}${tile('US states', S.length, 'of 50 + DC', 'p-life')}</div>
 <div class="vd-tabs" role="tablist" aria-label="Visitor locations"><button role="tab" id="vdt-w" aria-controls="vdp-w" aria-selected="true">🌍 World</button><button role="tab" id="vdt-u" aria-controls="vdp-u" aria-selected="false" tabindex="-1">🇺🇸 United States</button></div>
 <section class="vd-panel" role="tabpanel" id="vdp-w" aria-labelledby="vdt-w">
@@ -322,7 +323,7 @@ ${C.length ? `<ol class="vd-list">${rows}</ol>${C.length > 8 ? `<button type="bu
 
     Promise.all([call(seen ? 'get' : 'hit', 'visitors'), call('hit', 'pageviews'), recordGeo().then(loadGeo)]).then(([v, p, g]) => {
       totals = { v, p };
-      geo = g && (sum(g.countries) || demo) ? { countries: g.countries || {}, states: g.states || {}, continents: g.continents || {} } : null;
+      geo = g && sum(g.countries) ? { countries: g.countries || {}, states: g.states || {}, continents: g.continents || {}, updated: g.updated } : null;
       if (v == null && p == null && !geo) return;
       if (geo) buildDialog();
       vBoxes.forEach(box => {
