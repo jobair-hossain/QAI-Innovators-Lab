@@ -1,4 +1,4 @@
-/* Future Innovators Lab: shared behavior. No tracking, no external calls. */
+/* Quantum-AI Innovators Lab: shared behavior. No cookies or personal data; the only outside call is the anonymous visitor counter. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -56,46 +56,285 @@
     $$('.reveal').forEach(el => io.observe(el));
   } else $$('.reveal').forEach(el => el.classList.add('in'));
 
-  /* ---------- hero network canvas ---------- */
-  const heroCv = $('#heroCanvas');
-  if (heroCv) {
-    const ctx = heroCv.getContext('2d');
-    const cols = ['#A99BFF', '#4BE3A3', '#6FD3FF', '#FFC566'];
-    let W, H, dpr, nodes = [], running = true, mouse = null;
+  /* ---------- quantum field: interactive banner background ----------
+     Each dot is a "qubit" in superposition: its color drifts between |0> (cyan) and |1> (violet).
+     Pairs joined by a wave line are entangled: they always show opposite colors.
+     Moving the pointer measures nearby qubits (they collapse to 0 or 1 and orbit the pointer).
+     Clicking or tapping sends out an interference wave that pushes them away. */
+  $$('canvas.qfield').forEach(cv => {
+    const host = cv.parentElement, ctx = cv.getContext('2d');
+    const big = cv.id === 'heroCanvas';
+    const C0 = [111, 211, 255], C1 = [169, 155, 255], GOLD = '255,197,102';
+    let W, H, dpr, qs = [], pairs = [], waves = [], mouse = null, running = true, t = 0;
+    const mix = (a, b, k) => `${Math.round(a[0] + (b[0] - a[0]) * k)},${Math.round(a[1] + (b[1] - a[1]) * k)},${Math.round(a[2] + (b[2] - a[2]) * k)}`;
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 2);
-      W = heroCv.clientWidth; H = heroCv.clientHeight;
-      heroCv.width = W * dpr; heroCv.height = H * dpr;
+      W = cv.clientWidth; H = cv.clientHeight;
+      if (!W || !H) return;
+      cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(90, W * H / 14000));
-      nodes = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: 1.4 + Math.random() * 2.2, c: cols[i % 4] }));
+      const n = Math.round(Math.min(big ? 84 : 46, W * H / (big ? 13000 : 16000)));
+      qs = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32,
+        r: 1.6 + Math.random() * 2.4, th: Math.random() * 6.28, w: .006 + Math.random() * .018,
+        orb: Math.random() < .18, oa: Math.random() * 6.28, tilt: Math.random() * 3.14,
+        m: 0, bit: 0, mate: null
+      }));
+      pairs = [];
+      for (let i = 0; i + 1 < qs.length && pairs.length < Math.round(n / 7); i += 2) { qs[i].mate = qs[i + 1]; qs[i + 1].mate = qs[i]; pairs.push([qs[i], qs[i + 1]]); }
+    };
+    const prob1 = q => q.mate && qs.indexOf(q) % 2 ? 1 - (Math.sin(q.mate.th) + 1) / 2 : (Math.sin(q.th) + 1) / 2;
+    const step = () => {
+      t++;
+      for (const q of qs) {
+        q.th += q.w; q.oa += .03;
+        if (mouse) {
+          const dx = mouse.x - q.x, dy = mouse.y - q.y, d = Math.hypot(dx, dy);
+          if (d < 150) {
+            if (q.m < .05) {
+              q.bit = q.mate && q.mate.m > .05 ? 1 - q.mate.bit : (Math.random() < prob1(q) ? 1 : 0);
+              if (q.mate) { q.mate.bit = 1 - q.bit; q.mate.m = Math.max(q.mate.m, .9); }
+            }
+            q.m = Math.min(1, q.m + .08);
+            q.vx += (-dy / d) * .03 + dx / d * .004; q.vy += (dx / d) * .03 + dy / d * .004;
+          }
+        }
+        if (!mouse || Math.hypot(mouse.x - q.x, mouse.y - q.y) > 150) q.m = Math.max(0, q.m - .012);
+        for (const wv of waves) {
+          const d = Math.hypot(q.x - wv.x, q.y - wv.y);
+          if (Math.abs(d - wv.r) < 14 && d > 1) { const f = 1.6 * (1 - wv.r / wv.max); q.vx += (q.x - wv.x) / d * f; q.vy += (q.y - wv.y) / d * f; }
+        }
+        const sp = Math.hypot(q.vx, q.vy), max = mouse ? 2.2 : 1.6;
+        if (sp > max) { q.vx *= max / sp; q.vy *= max / sp; }
+        q.vx *= .985; q.vy *= .985;
+        if (sp < .12) { q.vx += (Math.random() - .5) * .04; q.vy += (Math.random() - .5) * .04; }
+        q.x += q.vx; q.y += q.vy;
+        if (q.x < -10) q.x = W + 10; if (q.x > W + 10) q.x = -10;
+        if (q.y < -10) q.y = H + 10; if (q.y > H + 10) q.y = -10;
+      }
+      waves = waves.filter(wv => (wv.r += 5) < wv.max);
     };
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
-      for (const n of nodes) {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > W) n.vx *= -1;
-        if (n.y < 0 || n.y > H) n.vy *= -1;
+      // probability waves drifting across the banner
+      ctx.lineWidth = 1.2;
+      for (let k = 0; k < 3; k++) {
+        ctx.strokeStyle = `rgba(${k === 1 ? '169,155,255' : '111,211,255'},${.07 + k * .02})`;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 12) {
+          const y = H * (.3 + k * .22) + Math.sin(x * (.006 + k * .002) + t * (.012 + k * .004)) * (26 + k * 8) * Math.sin(t * .004 + k);
+          x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
       }
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) { ctx.strokeStyle = `rgba(160,190,255,${(1 - d / 130) * .28})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      // faint links between nearby qubits
+      for (let i = 0; i < qs.length; i++) for (let j = i + 1; j < qs.length; j++) {
+        const a = qs[i], b = qs[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 110 && a.mate !== b) { ctx.strokeStyle = `rgba(160,190,255,${(1 - d / 110) * .16})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
       }
-      if (mouse) for (const n of nodes) {
-        const d = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-        if (d < 170) { ctx.strokeStyle = `rgba(255,197,102,${(1 - d / 170) * .55})`; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+      // entangled pairs: a wavy line that pulses
+      for (const [a, b] of pairs) {
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d > 320 || d < 1) continue;
+        const nx = -dy / d, ny = dx / d, amp = 5 + 3 * Math.sin(t * .05), al = (1 - d / 320) * (.35 + .4 * Math.max(a.m, b.m));
+        ctx.strokeStyle = `rgba(${GOLD},${al})`; ctx.lineWidth = 1.3; ctx.setLineDash([]);
+        ctx.beginPath();
+        for (let s = 0; s <= 24; s++) {
+          const k = s / 24, off = Math.sin(k * Math.PI * 4 - t * .12) * amp * Math.sin(k * Math.PI);
+          const x = a.x + dx * k + nx * off, y = a.y + dy * k + ny * off;
+          s ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
       }
-      for (const n of nodes) { ctx.fillStyle = n.c; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill(); }
+      // measurement field around the pointer
+      if (mouse) {
+        ctx.save(); ctx.translate(mouse.x, mouse.y); ctx.rotate(t * .01);
+        ctx.strokeStyle = `rgba(${GOLD},.35)`; ctx.setLineDash([4, 10]); ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(0, 0, 150, 0, 6.29); ctx.stroke();
+        ctx.setLineDash([]); ctx.strokeStyle = `rgba(${GOLD},.18)`; ctx.beginPath(); ctx.arc(0, 0, 70 + 8 * Math.sin(t * .06), 0, 6.29); ctx.stroke();
+        ctx.restore();
+      }
+      // interference ripples
+      for (const wv of waves) {
+        const a = 1 - wv.r / wv.max;
+        for (const off of [0, 18, 36]) if (wv.r - off > 0) { ctx.strokeStyle = `rgba(111,211,255,${a * (.5 - off / 100)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r - off, 0, 6.29); ctx.stroke(); }
+      }
+      // the qubits
+      ctx.font = '600 11px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
+      for (const q of qs) {
+        const sup = prob1(q), k = q.m > 0 ? sup * (1 - q.m) + q.bit * q.m : sup;
+        const col = mix(C0, C1, k), r = q.r + q.m * 1.6;
+        const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 4);
+        g.addColorStop(0, `rgba(${col},.55)`); g.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, r * 4, 0, 6.29); ctx.fill();
+        ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 6.29); ctx.fill();
+        if (q.orb) {
+          ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.tilt);
+          ctx.strokeStyle = `rgba(${col},.35)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(0, 0, r * 5, r * 2, 0, 0, 6.29); ctx.stroke();
+          ctx.fillStyle = `rgba(${col},.9)`; ctx.beginPath(); ctx.arc(Math.cos(q.oa) * r * 5, Math.sin(q.oa) * r * 2, 1.4, 0, 6.29); ctx.fill();
+          ctx.restore();
+        }
+        if (q.m > .6) { ctx.fillStyle = `rgba(255,255,255,${(q.m - .6) * 2.2})`; ctx.fillText(q.bit ? '|1⟩' : '|0⟩', q.x, q.y - r - 8); }
+      }
     };
-    const loop = () => { if (running) draw(); requestAnimationFrame(loop); };
-    size(); draw();
-    addEventListener('resize', () => { size(); draw(); });
-    if (!reduced) {
-      new IntersectionObserver(es => running = es[0].isIntersecting).observe(heroCv);
-      heroCv.parentElement.addEventListener('pointermove', e => { const r = heroCv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
-      heroCv.parentElement.addEventListener('pointerleave', () => mouse = null);
-      loop();
-    }
+    const loop = () => { if (running && W) { step(); draw(); } requestAnimationFrame(loop); };
+    size(); if (W) draw();
+    addEventListener('resize', () => { size(); if (W) draw(); });
+    if (reduced) return;
+    new IntersectionObserver(es => running = es[0].isIntersecting).observe(cv);
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    host.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') mouse = pos(e); });
+    host.addEventListener('pointerleave', () => mouse = null);
+    host.addEventListener('pointerdown', e => {
+      if (e.target.closest('a,button,input,select,textarea,label,.hero-panel')) return;
+      const p = pos(e);
+      waves.push({ x: p.x, y: p.y, r: 0, max: Math.max(W, H) * .6 });
+    });
+    loop();
+  });
+
+  /* ---------- hover: spotlight that follows the pointer, gentle 3D tilt ---------- */
+  if (!reduced && matchMedia('(hover: hover)').matches) {
+    const tiltSel = '.card.hover, .prog-card, .game-card, .stat, .person-card, .res, .proj';
+    document.addEventListener('pointermove', e => {
+      const el = e.target.closest('.card, .stat, .tab, .hero-panel, .msg');
+      if (!el) return;
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px');
+      if (el.matches(tiltSel) && !el.querySelector('input,textarea,select,canvas,iframe')) {
+        const rx = ((y / r.height) - .5) * -5, ry = ((x / r.width) - .5) * 5;
+        el.style.setProperty('--tilt', `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`);
+      }
+    }, { passive: true });
+    document.addEventListener('pointerout', e => {
+      const el = e.target.closest('.card, .stat');
+      if (el && !el.contains(e.relatedTarget)) el.style.removeProperty('--tilt');
+    });
+  }
+
+  /* ---------- visitor counter and visitor insights ----------
+     Totals: the free Abacus counter (abacus.jasoncameron.dev), no account needed.
+     Countries and US states: a free Firebase Realtime Database that you create (see README, "Visitor insights").
+       Paste its URL into GEO_DB below. Until then, only the totals are shown.
+     A new visitor's approximate location (country, continent, US state) comes from get.geojs.io and is added
+     to the counts once per browser. No IP addresses, cities, cookies or personal data are stored. */
+  const COUNTER = { api: 'https://abacus.jasoncameron.dev', ns: 'uca-quantum-ai-innovators-lab' };
+  const GEO_DB = '';   // for example 'https://qai-innovators-lab-default-rtdb.firebaseio.com'
+  const vBoxes = $$('[data-visits]');
+  if (vBoxes.length && window.fetch) {
+    const local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+    const ns = COUNTER.ns + (local ? '-dev' : '');
+    const demo = local && !GEO_DB;   // sample data, only on your own computer, so you can preview the panel
+    const store = (k, v) => { try { const o = localStorage.getItem(k); if (v !== undefined) localStorage.setItem(k, v); return o; } catch (e) { return '1'; } };
+    const seen = !!store('qail-seen', '1');
+    const call = (op, key) => fetch(`${COUNTER.api}/${op}/${ns}/${key}`)
+      .then(r => r.ok ? r.json() : null).then(j => j && typeof j.value === 'number' ? j.value : null).catch(() => null);
+    const fmt = n => n.toLocaleString('en-US');
+    const roll = (el, to) => {
+      if (reduced) { el.textContent = fmt(to); return; }
+      const from = Math.max(0, Math.round(to * .82)), t0 = performance.now(), dur = 1400;
+      const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    const STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming', PR: 'Puerto Rico' };
+    // tile-grid map of the United States: [row, column]
+    const GRID = { AK: [0, 0], ME: [0, 10], WI: [1, 5], VT: [1, 9], NH: [1, 10], WA: [2, 0], ID: [2, 1], MT: [2, 2], ND: [2, 3], MN: [2, 4], IL: [2, 5], MI: [2, 6], NY: [2, 8], MA: [2, 9], OR: [3, 0], NV: [3, 1], WY: [3, 2], SD: [3, 3], IA: [3, 4], IN: [3, 5], OH: [3, 6], PA: [3, 7], NJ: [3, 8], CT: [3, 9], RI: [3, 10], CA: [4, 0], UT: [4, 1], CO: [4, 2], NE: [4, 3], MO: [4, 4], KY: [4, 5], WV: [4, 6], VA: [4, 7], MD: [4, 8], DE: [4, 9], AZ: [5, 1], NM: [5, 2], KS: [5, 3], AR: [5, 4], TN: [5, 5], NC: [5, 6], SC: [5, 7], DC: [5, 8], OK: [6, 3], LA: [6, 4], MS: [6, 5], AL: [6, 6], GA: [6, 7], HI: [7, 0], TX: [7, 3], FL: [7, 8], PR: [7, 10] };
+    const CONT = { NA: 'North America', SA: 'South America', EU: 'Europe', AS: 'Asia', AF: 'Africa', OC: 'Oceania', AN: 'Antarctica' };
+    const CONT_COL = { NA: '#0A9BE0', AS: '#7357FF', EU: '#0FA968', AF: '#F08A00', SA: '#E8476B', OC: '#14B8A6', AN: '#94A3B8' };
+    const names = (() => { try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; } })();
+    const cname = c => (names && names.of(c)) || c;
+    const flag = c => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : '🌐';
+    const SAMPLE = { countries: { US: 42, BD: 9, IN: 6, CA: 4, GB: 3, DE: 2, MY: 2, NG: 1, AU: 1, JP: 1 }, states: { AR: 24, TX: 5, CA: 3, NY: 2, TN: 2, MO: 1, OK: 1, GA: 1, FL: 1, IL: 1, WA: 1 }, continents: { NA: 46, AS: 18, EU: 5, AF: 1, OC: 1 } };
+
+    // add this browser's approximate location once
+    const recordGeo = () => {
+      if (!GEO_DB || local || store('qail-geo')) return Promise.resolve();
+      store('qail-geo', '1');
+      return fetch('https://get.geojs.io/v1/ip/geo.json').then(r => r.json()).then(g => {
+        const inc = path => fetch(`${GEO_DB}/qail/${path}.json`, { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) }).catch(() => {});
+        const cc = (g.country_code || '').toUpperCase(), ct = (g.continent_code || '').toUpperCase();
+        const jobs = [];
+        if (/^[A-Z]{2}$/.test(cc)) jobs.push(inc('countries/' + cc));
+        if (CONT[ct]) jobs.push(inc('continents/' + ct));
+        const st = cc === 'US' && Object.keys(STATES).find(k => STATES[k] === g.region);
+        if (st) jobs.push(inc('states/' + st));
+        return Promise.all(jobs);
+      }).catch(() => {});
+    };
+    const loadGeo = () => demo ? Promise.resolve(SAMPLE) : GEO_DB ? fetch(`${GEO_DB}/qail.json`).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+
+    let totals = { v: null, p: null }, geo = null;
+    const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
+    const sorted = o => Object.entries(o || {}).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]);
+
+    /* ----- the insights dialog ----- */
+    let dlg = null;
+    const buildDialog = () => {
+      dlg = document.createElement('dialog');
+      dlg.className = 'vdialog'; dlg.setAttribute('aria-labelledby', 'vdTitle');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => document.documentElement.classList.remove('vd-open'));
+    };
+    const tile = (label, val, sub, cls) => `<div class="vd-kpi ${cls}"><span>${label}</span><b>${val == null ? '–' : fmt(val)}</b><small>${sub}</small></div>`;
+    const renderDialog = () => {
+      const C = sorted(geo.countries), S = sorted(geo.states), K = sorted(geo.continents);
+      const cTot = sum(geo.countries) || 1, sTot = sum(geo.states) || 1, kTot = sum(geo.continents) || 1;
+      const maxS = S.length ? S[0][1] : 1, maxC = C.length ? C[0][1] : 1;
+      const now = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      const rows = C.map(([c, n], i) => `<li class="vd-row${i >= 8 ? ' more' : ''}" data-cc="${c}" tabindex="0"><span class="vd-flag" aria-hidden="true">${flag(c)}</span><span class="vd-name">${cname(c)}${c === 'US' ? '<small>See states</small>' : ''}</span><span class="vd-bar"><i style="width:${(n / maxC * 100).toFixed(1)}%"></i></span><b>${fmt(n)}</b><span class="vd-pct">${Math.round(n / cTot * 100)}%</span></li>`).join('');
+      const cont = K.map(([k, n]) => `<span class="vd-seg" style="flex:${n};background:${CONT_COL[k]}" title="${CONT[k]}: ${fmt(n)} (${Math.round(n / kTot * 100)}%)"></span>`).join('');
+      const contKey = K.map(([k, n]) => `<li><i style="background:${CONT_COL[k]}"></i>${CONT[k]} <b>${Math.round(n / kTot * 100)}%</b></li>`).join('');
+      const level = n => !n ? 0 : Math.min(5, 1 + Math.floor(Math.sqrt(n / maxS) * 4.999));
+      const tiles = Object.entries(GRID).map(([s, [r, c]]) => { const n = (geo.states || {})[s] || 0; return `<button type="button" class="vd-st l${level(n)}" style="grid-row:${r + 1};grid-column:${c + 1}" data-st="${s}" aria-label="${STATES[s]}: ${n} visitor${n === 1 ? '' : 's'}">${s}</button>`; }).join('');
+      const topS = S.slice(0, 6).map(([s, n]) => `<li data-st="${s}"><span>${STATES[s]}</span><span class="vd-bar"><i style="width:${(n / maxS * 100).toFixed(1)}%"></i></span><b>${fmt(n)}</b></li>`).join('');
+      dlg.innerHTML = `<div class="vd-in">
+<div class="vd-head"><div><p class="eyebrow"><span class="live" aria-hidden="true"></span>${demo ? 'Sample data · preview on your computer' : 'Live statistics'}</p><h2 id="vdTitle">Visitor insights</h2><p class="muted">Updated ${now}. Locations are approximate and counted once per visitor.</p></div><button type="button" class="icon-btn vd-close" aria-label="Close">✕</button></div>
+<div class="vd-kpis">${tile('Visitors', totals.v, 'unique browsers', 'p-ai')}${tile('Page views', totals.p, 'all pages', 'p-quantum')}${tile('Countries', C.length, 'and territories', 'p-cyber')}${tile('US states', S.length, 'of 50 + DC', 'p-life')}</div>
+<div class="vd-tabs" role="tablist" aria-label="Visitor locations"><button role="tab" id="vdt-w" aria-controls="vdp-w" aria-selected="true">🌍 World</button><button role="tab" id="vdt-u" aria-controls="vdp-u" aria-selected="false" tabindex="-1">🇺🇸 United States</button></div>
+<section class="vd-panel" role="tabpanel" id="vdp-w" aria-labelledby="vdt-w">
+${K.length ? `<div class="vd-cont"><div class="vd-stack" aria-hidden="true">${cont}</div><ul>${contKey}</ul></div>` : ''}
+${C.length ? `<ol class="vd-list">${rows}</ol>${C.length > 8 ? `<button type="button" class="btn sm ghost vd-all">Show all ${C.length} countries</button>` : ''}` : '<p class="muted">No locations recorded yet.</p>'}
+</section>
+<section class="vd-panel" role="tabpanel" id="vdp-u" aria-labelledby="vdt-u" hidden>
+<div class="vd-us"><div class="vd-map-wrap"><div class="vd-map">${tiles}</div><div class="vd-legend"><span>Fewer</span>${[1, 2, 3, 4, 5].map(l => `<i class="l${l}"></i>`).join('')}<span>More</span></div></div>
+<div class="vd-side"><div class="vd-detail" aria-live="polite"><p class="muted">Hover over or tap a state to see its visitors.</p></div><h3>Top states</h3>${S.length ? `<ol class="vd-top">${topS}</ol>` : '<p class="muted">No states recorded yet.</p>'}</div></div>
+</section>
+<p class="vd-foot muted">Counted anonymously: only the country, continent and US state of each new visitor are kept, never IP addresses or names.</p></div>`;
+      const tabs = $$('[role=tab]', dlg);
+      const pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls'), dlg).hidden = !on; }); };
+      tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); });
+      $('.vd-close', dlg).addEventListener('click', () => dlg.close());
+      $('.vd-all', dlg)?.addEventListener('click', e => { dlg.classList.add('show-all'); e.target.remove(); });
+      $$('.vd-row', dlg).forEach(r => { const go = () => { if (r.dataset.cc === 'US') pick(tabs[1]); }; r.addEventListener('click', go); r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
+      const detail = $('.vd-detail', dlg);
+      const show = s => {
+        const n = (geo.states || {})[s] || 0;
+        $$('.vd-st', dlg).forEach(b => b.classList.toggle('sel', b.dataset.st === s));
+        $$('.vd-top li', dlg).forEach(li => li.classList.toggle('sel', li.dataset.st === s));
+        detail.innerHTML = `<p class="vd-dname">${STATES[s]}</p><p><b>${fmt(n)}</b> visitor${n === 1 ? '' : 's'}${n ? ` · ${Math.round(n / sTot * 100)}% of US visitors` : ''}</p>`;
+      };
+      $$('.vd-st, .vd-top li', dlg).forEach(b => { b.addEventListener('pointerenter', () => show(b.dataset.st)); b.addEventListener('focus', () => show(b.dataset.st)); b.addEventListener('click', () => show(b.dataset.st)); });
+      if (S.length) show(S[0][0]);
+    };
+    const open = () => { if (!geo) return; renderDialog(); document.documentElement.classList.add('vd-open'); dlg.showModal(); };
+
+    Promise.all([call(seen ? 'get' : 'hit', 'visitors'), call('hit', 'pageviews'), recordGeo().then(loadGeo)]).then(([v, p, g]) => {
+      totals = { v, p };
+      geo = g && (sum(g.countries) || demo) ? { countries: g.countries || {}, states: g.states || {}, continents: g.continents || {} } : null;
+      if (v == null && p == null && !geo) return;
+      if (geo) buildDialog();
+      vBoxes.forEach(box => {
+        $$('[data-v]', box).forEach(el => {
+          const k = el.dataset.v, n = k === 'visitors' ? v : k === 'pageviews' ? p : k === 'countries' && geo ? Object.keys(geo.countries).length : null;
+          if (n != null) { roll(el, n); el.closest('.v-item').hidden = false; } else el.closest('.v-item').hidden = true;
+        });
+        if (geo) { box.classList.add('has-geo'); box.addEventListener('click', open); }
+        else { box.setAttribute('aria-disabled', 'true'); box.tabIndex = -1; }
+        box.hidden = false;
+      });
+    });
   }
 
   /* ---------- pathway finder (home) ---------- */
@@ -261,27 +500,153 @@
   })));
   $('#phishReset')?.addEventListener('click', () => { $$('.msg').forEach(m => { $('.verdict', m).hidden = true; $$('button', m).forEach(x => x.disabled = false); }); $('#phishScore').textContent = ''; });
 
-  /* ---------- Quantum demo: two-qubit simulator ---------- */
+  /* ---------- Quantum demo: two-qubit simulator with Bloch spheres ----------
+     State: 4 complex amplitudes, index = q0*2 + q1. Gates: H, X, Z, S, T on one qubit; CNOT (q0 controls q1). */
   const qc = $('#circuit');
   if (qc) {
-    const S2 = Math.SQRT1_2;
+    const S2 = Math.SQRT1_2, EPS = 1e-9;
     let ops = [], shots = null;
+    const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+    const PH = { S: [0, 1], T: [S2, S2], Z: [-1, 0] };
     const apply = (st, [g, q]) => {
-      const s = st.slice(), bit = q === 0 ? 2 : 1;
+      const s = st.map(a => a.slice()), bit = q === 0 ? 2 : 1;
       if (g === 'CX') { [s[2], s[3]] = [s[3], s[2]]; return s; }
       for (let i = 0; i < 4; i++) if (!(i & bit)) {
         const j = i | bit, a = s[i], b = s[j];
         if (g === 'X') { s[i] = b; s[j] = a; }
-        if (g === 'H') { s[i] = (a + b) * S2; s[j] = (a - b) * S2; }
-        if (g === 'Z') { s[j] = -b; }
+        if (g === 'H') { s[i] = [(a[0] + b[0]) * S2, (a[1] + b[1]) * S2]; s[j] = [(a[0] - b[0]) * S2, (a[1] - b[1]) * S2]; }
+        if (PH[g]) s[j] = cmul(b, PH[g]);
       }
       return s;
     };
-    const state = () => ops.reduce(apply, [1, 0, 0, 0]);
+    const state = () => ops.reduce(apply, [[1, 0], [0, 0], [0, 0], [0, 0]]);
+    const prob = st => st.map(a => a[0] * a[0] + a[1] * a[1]);
     const LBL = ['00', '01', '10', '11'];
-    const fmt = st => st.map((a, i) => Math.abs(a) < 1e-9 ? '' : `${a < 0 ? '− ' : '+ '}${Math.abs(a).toFixed(2)}|${LBL[i]}⟩`).filter(Boolean).join(' ').replace(/^\+ /, '');
+    const num = v => Math.abs(v).toFixed(2);
+    const amp = ([r, i]) => Math.abs(i) < EPS ? { neg: r < 0, s: num(r) } : Math.abs(r) < EPS ? { neg: i < 0, s: num(i) + 'i' } : { neg: false, s: `(${r.toFixed(2)}${i < 0 ? '−' : '+'}${num(i)}i)` };
+    const fmt = st => st.map((a, k) => { if (Math.hypot(...a) < EPS) return ''; const m = amp(a); return `${m.neg ? '− ' : '+ '}${m.s}|${LBL[k]}⟩`; }).filter(Boolean).join(' ').replace(/^\+ /, '').replace(/^− /, '−');
+    // Bloch vector of one qubit, from its reduced density matrix
+    const bloch = (st, q) => {
+      const A = (x, y) => q === 0 ? st[x * 2 + y] : st[y * 2 + x];   // A(qubit value, other qubit value)
+      let r00 = 0, r11 = 0, re = 0, im = 0;
+      for (let k = 0; k < 2; k++) {
+        const a = A(0, k), b = A(1, k);
+        r00 += a[0] * a[0] + a[1] * a[1]; r11 += b[0] * b[0] + b[1] * b[1];
+        re += a[0] * b[0] + a[1] * b[1]; im += a[1] * b[0] - a[0] * b[1];   // a * conj(b)
+      }
+      return [2 * re, -2 * im, r00 - r11];
+    };
+
+    /* ----- Bloch sphere drawing ----- */
+    const spheres = [0, 1].map(q => {
+      const cv = $('#bloch' + q);
+      return cv && { q, cv, ctx: cv.getContext('2d'), cur: [0, 0, 1], target: [0, 0, 1], yaw: -0.6, pitch: 0.32, drag: null };
+    }).filter(Boolean);
+    const len = v => Math.hypot(v[0], v[1], v[2]);
+    const toward = (a, b, t) => {   // move along the sphere surface, shrinking or growing as needed
+      const la = len(a), lb = len(b), l = la + (lb - la) * t;
+      if (la < 1e-3 || lb < 1e-3) return a.map((x, i) => x + (b[i] - x) * t);
+      const ua = a.map(x => x / la), ub = b.map(x => x / lb);
+      let d = Math.max(-1, Math.min(1, ua[0] * ub[0] + ua[1] * ub[1] + ua[2] * ub[2])), w = Math.acos(d);
+      if (w < 1e-4) return ub.map(x => x * l);
+      let perp;
+      if (Math.PI - w < 1e-3) { perp = Math.abs(ua[0]) < .9 ? [1, 0, 0] : [0, 1, 0]; }
+      else perp = ub.map((x, i) => x - d * ua[i]);
+      const pl = len(perp); perp = perp.map(x => x / pl);
+      const ang = w * t;
+      return ua.map((x, i) => (x * Math.cos(ang) + perp[i] * Math.sin(ang)) * l);
+    };
+    const drawSphere = s => {
+      const { cv, ctx } = s, dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth;
+      if (!W) return;
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, W);
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const ink = dark ? '#EEF2FB' : '#0B1530', faint = dark ? 'rgba(160,180,230,.28)' : 'rgba(40,60,110,.22)', pc = css('--quantum') || '#0A9BE0', gold = '#F5A623';
+      const R = W * .34, cx = W / 2, cy = W / 2 + 4;
+      const cy_ = Math.cos(s.yaw), sy = Math.sin(s.yaw), cp = Math.cos(s.pitch), sp = Math.sin(s.pitch);
+      const P = ([x, y, z]) => { const x1 = x * cy_ - y * sy, y1 = x * sy + y * cy_; return { x: cx + x1 * R, y: cy - (y1 * sp + z * cp) * R, d: y1 * cp - z * sp }; };
+      // body
+      const g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R * 1.05);
+      g.addColorStop(0, dark ? 'rgba(111,211,255,.22)' : 'rgba(10,155,224,.12)'); g.addColorStop(1, dark ? 'rgba(20,40,90,.25)' : 'rgba(10,155,224,.03)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = faint; ctx.lineWidth = 1.4; ctx.stroke();
+      // equator and meridians: back half dashed, front half solid
+      const ring = (f, col, wdt) => {
+        for (const front of [false, true]) {
+          ctx.beginPath(); ctx.setLineDash(front ? [] : [3, 5]); ctx.strokeStyle = col; ctx.lineWidth = wdt;
+          let on = false;
+          for (let k = 0; k <= 72; k++) { const p = P(f(k / 72 * 6.2832)); const vis = front ? p.d <= 0 : p.d > 0; if (vis) { on ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); on = true; } else on = false; }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      };
+      ring(t => [Math.cos(t), Math.sin(t), 0], dark ? 'rgba(160,190,255,.45)' : 'rgba(40,70,140,.35)', 1.3);
+      ring(t => [Math.cos(t), 0, Math.sin(t)], faint, 1);
+      ring(t => [0, Math.cos(t), Math.sin(t)], faint, 1);
+      // axes and labels
+      const axes = [[[0, 0, 1], '|0⟩'], [[0, 0, -1], '|1⟩'], [[1, 0, 0], '|+⟩'], [[-1, 0, 0], '|−⟩'], [[0, 1, 0], '|+i⟩'], [[0, -1, 0], '|−i⟩']];
+      ctx.font = `700 ${Math.max(11, W * .045)}px "Space Grotesk", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const o = P([0, 0, 0]);
+      for (const [v, t] of axes) {
+        const p = P(v), q = P(v.map(x => x * 1.2));
+        ctx.strokeStyle = faint; ctx.lineWidth = 1; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.globalAlpha = p.d > .2 ? .45 : 1; ctx.fillStyle = (t === '|0⟩' || t === '|1⟩') ? ink : (dark ? '#9FB4E0' : '#5A6A8C');
+        ctx.fillText(t, q.x, q.y); ctx.globalAlpha = 1;
+      }
+      // the state arrow
+      const v = s.cur, L = len(v), tip = P(v);
+      if (L > .03) {
+        const foot = P([v[0], v[1], 0]);
+        ctx.strokeStyle = gold; ctx.globalAlpha = .55; ctx.setLineDash([2, 3]); ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(foot.x, foot.y); ctx.lineTo(tip.x, tip.y); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+        ctx.strokeStyle = pc; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
+        const gl = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 16);
+        gl.addColorStop(0, 'rgba(245,166,35,.6)'); gl.addColorStop(1, 'rgba(245,166,35,0)');
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(tip.x, tip.y, 16, 0, 6.29); ctx.fill();
+        ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(tip.x, tip.y, 6.5, 0, 6.29); ctx.fill();
+      }
+      if (L < .98) {   // a shortened arrow means this qubit is entangled with the other
+        ctx.strokeStyle = gold; ctx.globalAlpha = .5 * (1 - L); ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(o.x, o.y, R * .16 + 4 * Math.sin(performance.now() / 300), 0, 6.29); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = pc; ctx.beginPath(); ctx.arc(o.x, o.y, 3, 0, 6.29); ctx.fill();
+      ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.font = `700 ${Math.max(13, W * .06)}px "Space Grotesk", sans-serif`; ctx.fillText('q' + s.q, 10, 18);
+    };
+    const caption = (q, v) => {
+      const el = $('#blochCap' + q); if (!el) return;
+      const L = len(v), p0 = Math.round((1 + v[2]) / 2 * 100);
+      el.innerHTML = L < .02 ? `<b>Fully entangled.</b> The arrow has shrunk to the center: on its own, q${q} is a perfect 50/50 coin.` :
+        L < .98 ? `<b>Partly entangled.</b> Arrow length ${L.toFixed(2)}. q${q} gives |0⟩ ${p0}% of the time.` :
+        `q${q} gives <b>|0⟩ ${p0}%</b> and <b>|1⟩ ${100 - p0}%</b> of the time.` + (Math.hypot(v[0], v[1]) > .05 && Math.abs(v[2]) < .98 ? ` Its phase points the arrow ${Math.round(((Math.atan2(v[1], v[0]) * 180 / Math.PI) + 360) % 360)}° around the equator.` : '');
+    };
+    let visible = true, last = 0;
+    const frame = now => {
+      if (visible) for (const s of spheres) {
+        if (!reduced && !s.drag && now - last < 100) s.yaw += .0025;
+        const d = len(s.cur.map((x, i) => x - s.target[i]));
+        s.cur = d < .002 || reduced ? s.target.slice() : toward(s.cur, s.target, .12);
+        drawSphere(s);
+      }
+      last = now;
+      requestAnimationFrame(frame);
+    };
+    spheres.forEach(s => {
+      s.cv.addEventListener('pointerdown', e => { s.drag = { x: e.clientX, y: e.clientY, yaw: s.yaw, pitch: s.pitch }; s.cv.setPointerCapture(e.pointerId); s.cv.classList.add('grab'); });
+      s.cv.addEventListener('pointermove', e => { if (!s.drag) return; s.yaw = s.drag.yaw - (e.clientX - s.drag.x) * .012; s.pitch = Math.max(-1.2, Math.min(1.2, s.drag.pitch + (e.clientY - s.drag.y) * .01)); });
+      const end = () => { s.drag = null; s.cv.classList.remove('grab'); };
+      s.cv.addEventListener('pointerup', end); s.cv.addEventListener('pointercancel', end);
+      s.cv.addEventListener('dblclick', () => { s.yaw = -0.6; s.pitch = .32; });
+    });
+    if (spheres.length) {
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => visible = es[0].isIntersecting).observe(spheres[0].cv.closest('.bloch-row'));
+      requestAnimationFrame(frame);
+    }
+
     const draw = () => {
-      const st = state(), P = st.map(a => a * a);
+      const st = state(), P = prob(st);
       const col = 64, w = Math.max(560, 110 + ops.length * col + 40), dark = document.documentElement.dataset.theme === 'dark';
       const ink = dark ? '#EEF2FB' : '#0B1530', line = dark ? '#3A4D7A' : '#B9C4DA', pc = css('--quantum');
       let g = `<svg viewBox="0 0 ${w} 150" class="circuit" role="img" aria-label="Circuit with ${ops.length} gates: ${ops.map(o => o[0] + (o[0] === 'CX' ? '' : ' on q' + o[1])).join(', ') || 'none'}">`;
@@ -296,15 +661,22 @@
       $('#qBars').innerHTML = LBL.map((l, i) => { const v = shots ? shots[i] / 100 : P[i]; return `<div class="bar"><b>${shots ? shots[i] : Math.round(P[i] * 100) + '%'}</b><i style="height:${Math.max(1, v * 100)}%"></i><span>|${l}⟩</span></div>`; }).join('');
       $('#qMode').textContent = shots ? 'Results of measuring 100 times' : 'Chance of each result';
       $('#qState').textContent = 'State: ' + fmt(st);
-      const ent = Math.abs(P[0] - .5) < 1e-6 && Math.abs(P[3] - .5) < 1e-6 || Math.abs(P[1] - .5) < 1e-6 && Math.abs(P[2] - .5) < 1e-6;
-      const nz = P.filter(p => p > 1e-9).length;
-      $('#qExplain').innerHTML = ent && ops.some(o => o[0] === 'CX') ? '<b>Entangled!</b> The two qubits now act as a team: measure one and you instantly know the other. You will only ever see matching pairs.' : nz === 1 ? 'No superposition: this circuit always gives the same answer, just like a regular bit.' : nz === 4 ? '<b>Full superposition:</b> all four answers are equally likely until you measure.' : '<b>Superposition:</b> the qubits hold more than one possibility at once. Measuring picks one at random.';
+      const b = [bloch(st, 0), bloch(st, 1)];
+      spheres.forEach(s => { s.target = b[s.q]; });
+      b.forEach((v, q) => caption(q, v));
+      const ent = len(b[0]) < .98;
+      const nz = P.filter(p => p > EPS).length, phase = ops.some(o => 'SZT'.includes(o[0])) && b.some(v => Math.hypot(v[0], v[1]) > .05);
+      $('#qExplain').innerHTML = ent ? '<b>Entangled!</b> The two qubits now act as a team: measure one and you instantly know the other. Look at the spheres: each arrow shrinks to the center, because neither qubit has a state of its own. Only the pair does.' :
+        nz === 1 ? 'No superposition: this circuit always gives the same answer, just like a regular bit. On the spheres, each arrow points straight up (|0⟩) or down (|1⟩).' :
+        phase ? '<b>Phase!</b> S, T and Z turn the arrow around the equator. The chances of each result stay the same, but the phase changes what later gates (like H) will do.' :
+        nz === 4 ? '<b>Full superposition:</b> all four answers are equally likely until you measure. Both arrows lie on the equator.' :
+        '<b>Superposition:</b> a qubit holds more than one possibility at once. Its arrow points sideways, between |0⟩ and |1⟩. Measuring picks one at random.';
     };
-    $$('[data-gate]').forEach(b => b.addEventListener('click', () => { if (ops.length >= 10) return; const [g, q] = b.dataset.gate.split(':'); ops.push([g, +q]); shots = null; draw(); }));
-    $('#qRun').addEventListener('click', () => { const P = state().map(a => a * a); shots = [0, 0, 0, 0]; for (let i = 0; i < 100; i++) { let r = Math.random(), j = 0; while (j < 3 && r > P[j]) { r -= P[j]; j++; } shots[j]++; } draw(); });
+    $$('[data-gate]').forEach(b => b.addEventListener('click', () => { if (ops.length >= 12) return; const [g, q] = b.dataset.gate.split(':'); ops.push([g, +q]); shots = null; draw(); }));
+    $('#qRun').addEventListener('click', () => { const P = prob(state()); shots = [0, 0, 0, 0]; for (let i = 0; i < 100; i++) { let r = Math.random(), j = 0; while (j < 3 && r > P[j]) { r -= P[j]; j++; } shots[j]++; } draw(); });
     $('#qUndo').addEventListener('click', () => { ops.pop(); shots = null; draw(); });
     $('#qReset').addEventListener('click', () => { ops = []; shots = null; draw(); });
-    $$('[data-preset]').forEach(b => b.addEventListener('click', () => { ops = { super: [['H', 0]], bell: [['H', 0], ['CX', 0]], flip: [['X', 0], ['X', 1]] }[b.dataset.preset].map(o => o.slice()); shots = null; draw(); }));
+    $$('[data-preset]').forEach(b => b.addEventListener('click', () => { ops = { super: [['H', 0]], bell: [['H', 0], ['CX', 0]], flip: [['X', 0], ['X', 1]], phase: [['H', 0], ['S', 0], ['H', 1], ['T', 1]] }[b.dataset.preset].map(o => o.slice()); shots = null; draw(); }));
     document.addEventListener('themechange', draw);
     draw();
   }
@@ -328,7 +700,7 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       const f = Object.fromEntries(new FormData(form));
-      const subject = `Future Innovators Lab: ${f.topic}`;
+      const subject = `Quantum-AI Innovators Lab: ${f.topic}`;
       const body = `Name: ${f.name}\nEmail: ${f.email}\nI am a: ${f.role}\nTopic: ${f.topic}\n\n${f.message}`;
       location.href = `mailto:${LAB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       $('#formNote').hidden = false;
