@@ -232,6 +232,56 @@
   M.missions($('#mis1'), [['c-1000', 'Flip the coin at least 1,000 times and compare with the expected line.'], ['c-bias', 'Try an unfair coin and flip it 1,000 times.']]);
   M.missions($('#mis2'), [['q-collapse', 'Measure one shot and watch the state collapse.'], ['q-75', 'Make a qubit that gives 0 with 75% probability.'], ['q-pred', 'Predict P(0) for a superposition, then get within 5 points over at least 100 shots.'], ['q-phase', 'Make a 50/50 state whose arrow points away from |+⟩ (change φ).']]);
   M.missions($('#mis3'), PUZ.map(function (P, i) { return ['p' + i, 'Puzzle ' + (i + 1) + ': ' + P[0]]; }));
-  M.missions($('#mis4'), [['box', 'Run both boxes with and without the extra H gate.'], ['quiz', 'Score at least 8 out of 10 on the quiz.']]);
+  M.missions($('#mis4'), [['box', 'Run both boxes with and without the extra H gate.']]);
   drawCoin(); drawCoinHist(); drawQ(); drawPuz(); drawCirc(); drawBox();
+
+  /* ---------- Station 5: the quantum raffle machine ---------- */
+  var raf = { n: 4, draws: [], bias: 0 };
+  function drawOne() {
+    var bits = [], p1 = 0.5 + raf.bias / 100; // bias tilts the first qubit only ("rigging")
+    for (var i = 0; i < raf.n; i++) bits.push(rand() < (i === 0 ? p1 : 0.5) ? 1 : 0);
+    var v = 0; bits.forEach(function (b) { v = v * 2 + b; }); raf.draws.push(v + 1); return bits;
+  }
+  function drawRaf(bits) {
+    var N = 1 << raf.n;
+    $('#r5Range').textContent = '1 to ' + N;
+    var row = $('#r5Bits'); row.innerHTML = '';
+    for (var i = 0; i < raf.n; i++) row.appendChild(h('span', { class: 'qb' + (bits ? ' b' + bits[i] : '') }, '<small>q' + i + '</small>' + (bits ? bits[i] : '?')));
+    $('#r5Big').textContent = raf.draws.length ? raf.draws[raf.draws.length - 1] : '–';
+    var cnt = new Array(N).fill(0); raf.draws.forEach(function (d) { if (d <= N) cnt[d - 1]++; });
+    var f = M.fit($('#r5Cv'), 0.42, 180), x = f.x, w = f.w, H = f.h, pad = { l: 34, r: 10, t: 12, b: 26 }, iw = w - pad.l - pad.r, ih = H - pad.t - pad.b;
+    var mx = Math.max(1, Math.max.apply(null, cnt)), exp = raf.draws.length / N;
+    x.fillStyle = M.css('--muted'); x.font = '11px "Plus Jakarta Sans",sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle';
+    x.fillText(mx, pad.l - 5, pad.t); x.fillText(0, pad.l - 5, pad.t + ih);
+    cnt.forEach(function (c, i) { var bw = iw / N, bh = ih * c / mx; x.fillStyle = i < N / 2 ? C0 : C1; x.fillRect(pad.l + i * bw + bw * 0.12, pad.t + ih - bh, bw * 0.76, bh); });
+    if (raf.draws.length) { var ey = pad.t + ih - ih * exp / mx; x.strokeStyle = M.css('--ink'); x.setLineDash([5, 4]); x.beginPath(); x.moveTo(pad.l, ey); x.lineTo(pad.l + iw, ey); x.stroke(); x.setLineDash([]); }
+    x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = M.css('--muted');
+    x.fillText('1', pad.l + iw / N / 2, pad.t + ih + 6); x.fillText(String(N), pad.l + iw - iw / N / 2, pad.t + ih + 6); x.fillText('Ticket number', pad.l + iw / 2, pad.t + ih + 6);
+    var lo = cnt.filter(function (c, i) { return i < N / 2; }).reduce(function (a, b) { return a + b; }, 0), n = raf.draws.length;
+    $('#r5Stats').innerHTML = n ? '<b>' + n + '</b> draws · expected about <b>' + (Math.round(exp * 10) / 10) + '</b> per ticket · tickets 1–' + (N / 2) + ' won <b>' + Math.round(100 * lo / n) + '%</b> of draws (fair: 50%)' : 'No draws yet.';
+    if (n >= 100) M.done('raffle');
+    if (n >= 200 && raf.bias !== 0) M.done('rigged');
+  }
+  $('#r5N').addEventListener('input', function () { raf.n = +this.value; $('#r5No').textContent = this.value + ' qubits'; raf.draws = []; drawRaf(); });
+  $('#r5Bias').addEventListener('input', function () { raf.bias = +this.value; $('#r5Bo').textContent = (raf.bias > 0 ? '+' : '') + raf.bias + ' pts'; raf.draws = []; drawRaf(); });
+  $('#r5Draw').addEventListener('click', function () {
+    var b = drawOne(), row = $('#r5Bits'); drawRaf(null); var k = 0;
+    (function flip() { var sp = row.children[k]; if (!sp) { drawRaf(b); return; } sp.className = 'qb b' + b[k]; sp.innerHTML = '<small>q' + k + '</small>' + b[k]; k++; setTimeout(flip, 120); })();
+    $('#r5Big').textContent = '…';
+  });
+  $('#r5Draw100').addEventListener('click', function () { var b; for (var i = 0; i < 100; i++) b = drawOne(); drawRaf(b); });
+  $('#r5Reset').addEventListener('click', function () { raf.draws = []; drawRaf(); });
+  M.onDraw(function () { drawRaf(); });
+  M.missions($('#mis5'), [['raffle', 'Make at least 100 raffle draws and check the histogram.'], ['rigged', 'Try to rig the machine and make 200 draws. Can you see the cheating?']]);
+  drawRaf();
+
+  /* ---------- research trials for the Post-Lab bench ---------- */
+  function ideal(o) { return o.circuit === 'hh' ? 1 : o.circuit === 'ry' ? Math.pow(Math.cos(o.theta * Math.PI / 360), 2) : 0.5; }
+  function trial(o) {
+    var p = ideal(o), q = o.noise / 100, pn = (1 - q) * p + q * 0.5, z = 0;
+    for (var i = 0; i < o.shots; i++) if (rand() < pn) z++;
+    var m = z / o.shots;
+    return { p0: 100 * m, gap: 100 * Math.abs(m - p) };
+  }
+  window.QC1 = { trial: trial, theory: function (o, metric) { if (metric !== 'p0') return null; var q = o.noise / 100; return 100 * ((1 - q) * ideal(o) + q * 0.5); } };
 })();

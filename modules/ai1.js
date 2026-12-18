@@ -305,7 +305,18 @@
   M.missions($('#mis1'), [['a-rule', 'Write a rule that is right on at least 90% of the home-farm leaves.'], ['a-learn', 'Let the machine search for the best threshold.'], ['a-farm', 'Test the rule on leaves from a new farm.']]);
   M.missions($('#mis2'), [['b-train', 'Train a model and test it on leaves it has never seen.'], ['b-90', 'Reach 90% test accuracy with at least 3 examples in each class.'], ['b-noise', 'Train with at least one wrong label and see what happens.'], ['b-farm', 'Raise test accuracy by changing only the training data, then press Train again.']]);
   M.missions($('#mis3'), [['c-conv', 'Run k-means until no leaf changes group.'], ['c-cmp', 'Compare the k-means groups with the real labels.']]);
-  M.missions($('#mis4'), [['quiz', 'Score at least 8 out of 10 on the quiz.']]);
   drawL1(); drawPool(); drawSpace(); kInit();
-  window.AI1 = { pool: pool, test: test, farmA: farmA, farmB: farmB };
+  // one research trial: random training set from the pool, test on the 24 test leaves
+  function trial(o) {
+    var r = Math.random, pickFrom = function (kinds, n) { var a = shuffle(pool.filter(function (L) { return kinds.indexOf(L.kind) >= 0; }).slice(), (r() * 1e9) | 0); return a.slice(0, n); };
+    var mixed = o.variety === 'mixed', n = o.n;
+    var H = pickFrom(mixed ? ['h', 'g'] : ['h'], n), S = pickFrom(mixed ? ['s', 'm'] : ['s'], n);
+    var tr = H.map(function (L) { return { L: L, y: 'H' }; }).concat(S.map(function (L) { return { L: L, y: 'S' }; }));
+    var flips = Math.round(tr.length * o.noise / 100), idx = shuffle(tr.map(function (_, i) { return i; }), (r() * 1e9) | 0).slice(0, flips);
+    idx.forEach(function (i) { tr[i].y = tr[i].y === 'H' ? 'S' : 'H'; });
+    var k = o.k || 1, ok = 0, fa = 0, miss = 0;
+    test.forEach(function (L) { var p = knn(tr, L, k).y; if (p === L.truth) ok++; else if (p === 'S') fa++; else miss++; });
+    return { acc: 100 * ok / test.length, fa: fa, miss: miss };
+  }
+  window.AI1 = { pool: pool, test: test, farmA: farmA, farmB: farmB, trial: trial, leafCanvas: leafCanvas };
 })();
