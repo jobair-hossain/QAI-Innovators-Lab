@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Module 1: How Machines Learn · AQuIP · Quantum-AI Innovators Lab</title>
+<meta name="description" content="A complete, interactive high school module on how machines learn from data: rules versus machine learning, features, labels, training and test data, and supervised versus unsupervised learning.">
+<meta name="theme-color" content="#0A1A3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="modules.css?v=1">
+<script>try{var t=localStorage.getItem('fil-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+</head>
+<body class="mod t-ai" data-page="ai1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="m-head"><div class="wrap">
+<a class="m-brand" href="../index.html" aria-label="Quantum-AI Innovators Lab home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E6BFF"/><stop offset="1" stop-color="#7357FF"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgm)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-opacity=".6"><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(-32 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(32 24 24)"/></g><path d="M24 14.5l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#FFC23D"/><circle cx="38.2" cy="15.6" r="2.7" fill="#4BE3A3"/><circle cx="9.8" cy="32.4" r="2.2" fill="#6FD3FF"/></svg><span>Quantum-AI Innovators Lab<small>AQuIP learning modules</small></span></a>
+<nav aria-label="Modules"><a class="keep" href="index.html">All modules</a><a href="ai-1.html" aria-current="page">AI 1</a><a href="quantum-1.html">Quantum 1</a></nav>
+<div class="m-tools">
+<button class="icon-btn" id="printBtn" aria-label="Print this module"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
+<button class="icon-btn" id="themeBtn" aria-label="Dark mode" aria-pressed="false"><svg class="ic sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><svg class="ic moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+</div></div></header>
+
+<main id="main">
+<section class="m-hero"><div class="wrap">
+<ol class="crumbs"><li><a href="../index.html">Home</a></li><li><a href="index.html">AQuIP modules</a></li><li aria-current="page">AI Module 1</li></ol>
+<span class="kick">Artificial Intelligence · Module 1 of 5</span>
+<h1>How Machines Learn: Data, Features and Training</h1>
+<p class="lead">Why would anyone let a computer write its own rules? In this module students compare hand-written <code style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff">if-then</code> programs with machine learning, train their own leaf-disease classifier, and discover that a model is only as good as the data it learns from.</p>
+<ul class="meta">
+<li>🎓 <span><b>Grades 9–12</b></span></li>
+<li>🕒 <span><b>4 class periods</b> of about 50 minutes</span></li>
+<li>💻 <span>Runs in any browser, including Chromebooks</span></li>
+<li>🧮 <span>No coding or advanced math needed</span></li>
+</ul>
+</div></section>
+
+<div class="wrap m-grid">
+<aside class="toc no-print" aria-label="On this page">
+<h2>On this page</h2>
+<ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#vocab">Key vocabulary</a></li>
+<li><a href="#rules">Rules vs. learning</a></li>
+<li><a href="#train">Train a classifier</a></li>
+<li><a href="#unsup">Learning without labels</a></li>
+<li><a href="#activity">Teachable Machine</a></li>
+<li><a href="#world">Real-world uses</a></li>
+<li><a href="#myths">Common misconceptions</a></li>
+<li><a href="#quiz">Check your understanding</a></li>
+<li><a href="#exit">Exit ticket</a></li>
+<li><a href="#teacher">Teacher guide</a></li>
+<li><a href="#next">What comes next</a></li>
+</ol>
+<div class="prog"><small class="note">Your missions</small><br><b id="progN">0/10</b><div class="bar"><i id="progBar"></i></div><small class="note">Saved on this device only. <button class="chip" id="progReset" type="button" style="padding:2px 9px;font-size:12px">Reset</button></small></div>
+</aside>
+
+<article>
+<!-- 1 OVERVIEW -->
+<section class="sec" id="overview">
+<h2><span class="n">1</span>Overview</h2>
+<p class="intro">A farmer walks a field and spots a leaf with brown spots. Is the plant sick? Farmers learn this from experience, by seeing thousands of leaves. Can a computer learn the same way?</p>
+<div class="callout"><p><b>Big question:</b> How can a computer get good at a task that nobody programmed it to do step by step?</p></div>
+<div class="cols">
+<div class="box"><h3>By the end, I can…</h3><ul class="checks">
+<li>explain the difference between a rule-based program and a machine-learning model;</li>
+<li>identify the <b>features</b> and <b>labels</b> in a data set;</li>
+<li>train an image classifier and measure its accuracy on <b>test data</b> it has never seen;</li>
+<li>explain how the amount, variety and correctness of training data change a model’s accuracy;</li>
+<li>tell supervised learning (with labels) from unsupervised learning (without labels).</li>
+</ul></div>
+<div class="box"><h3>At a glance</h3>
+<table class="t"><tbody>
+<tr><th>Theme</th><td>Smart agriculture: healthy vs. spotted leaves</td></tr>
+<tr><th>Prior knowledge</th><td>Percentages; reading a scatter plot. No coding.</td></tr>
+<tr><th>Labs</th><td>3 in-browser labs and 1 Teachable Machine activity</td></tr>
+<tr><th>Assessment</th><td>10-question check, exit ticket, lab journal, rubric</td></tr>
+<tr><th>Materials</th><td>Browser; webcam optional; a few real or printed leaves</td></tr>
+</tbody></table></div>
+</div>
+<h3 style="margin-top:26px">Curriculum alignment</h3>
+<div class="scroll-x"><table class="t">
+<thead><tr><th>Framework</th><th>How this module connects</th></tr></thead>
+<tbody>
+<tr><td>Arkansas Artificial Intelligence (465430)</td><td>Core introduction to machine learning, training data and model evaluation.</td></tr>
+<tr><td>Arkansas Introduction to Computer Science (465000)</td><td>Contrasts algorithms written as explicit rules with algorithms that learn from data.</td></tr>
+<tr><td>Arkansas Computing with Data (465720) and Data Science (465730)</td><td>Features, labels, training/test splits, accuracy and a confusion matrix.</td></tr>
+<tr><td>AI4K12 “Five Big Ideas”</td><td>Big Idea 3, <i>Learning</i>: computers can learn from data. Touches Big Idea 5, <i>Societal impact</i>, through data quality.</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">Course codes follow the Arkansas computer science course list. Teachers should confirm alignment with their current course framework.</p>
+</section>
+
+<!-- 2 VOCAB -->
+<section class="sec" id="vocab">
+<h2><span class="n">2</span>Key vocabulary</h2>
+<p class="intro">Tap a card to flip it. Try to say the meaning out loud before you flip.</p>
+<div class="vocab" id="vocab"></div>
+</section>
+
+<!-- 3 RULES -->
+<section class="sec" id="rules">
+<h2><span class="n">3</span>Rules vs. learning</h2>
+<p class="intro">There are two ways to make a computer sort leaves into “healthy” and “spotted”.</p>
+<div class="cols">
+<div class="box"><h3>1. Traditional programming</h3><p>A person studies leaves, decides what matters and writes the rule by hand:</p>
+<p class="eq">if spots &gt; 18%:<br>&nbsp;&nbsp;&nbsp;&nbsp;say "spotted"<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;say "healthy"</p>
+<p><b>Rules + data → answers.</b> Great when the rule is simple and known. Hard when nobody can write the rule down, such as recognising a face.</p></div>
+<div class="box tint"><h3>2. Machine learning</h3><p>A person collects <b>examples</b> that are already labeled. The computer searches for the rule that best fits them.</p>
+<p class="eq">examples + labels → <b>learning</b> → model</p>
+<p><b>Data + answers → rules.</b> The learned rule (the <b>model</b>) is then used on new leaves.</p></div>
+</div>
+
+<div class="lab" id="lab1">
+<div class="lab-top"><div><span class="tag">Lab 1</span><h3>Write the rule, then let the machine learn it</h3></div><span class="badge" id="l1Farm">Home farm</span></div>
+<div class="lab-body">
+<div class="pte"><div><b>Predict</b>What spot-coverage threshold do you think separates healthy from spotted leaves?</div><div><b>Try</b>Move the slider until at least 90% of leaves are right. Then let the computer search.</div><div><b>Explain</b>Why might your rule fail on a different farm?</div></div>
+<p id="l1Rule" class="eq" aria-live="polite"></p>
+<div class="ctrl"><label>Spot coverage threshold <input type="range" id="l1T" min="0" max="30" step="0.5" value="18"><output id="l1To">18%</output></label></div>
+<div class="ctrl"><label><input type="checkbox" id="l1UseG"> Also call a leaf spotted if greenness &lt; <input type="range" id="l1G" min="38" max="52" step="0.5" value="46" disabled><output id="l1Go">46%</output></label></div>
+<div class="stat"><div><small>Accuracy</small><b id="l1Acc">–</b></div><div><small>Mistakes</small><b id="l1Wrong">–</b></div></div>
+<div class="leaves" id="l1Leaves" aria-label="Leaves with the rule's answer. Green border is correct, red is wrong."></div>
+<p class="note">Hover or long-press a leaf to see its measured features. Green border = the rule is right, red = wrong.</p>
+<div class="btn-row" style="margin:14px 0"><button class="btn pc" type="button" id="l1Learn">Let the machine learn</button><button class="btn ghost" type="button" id="l1Farm2">Test on leaves from a new farm</button></div>
+<canvas class="cv" id="l1Curve" aria-label="Chart of accuracy against the spot coverage threshold"></canvas>
+<p class="fb" id="l1Msg" aria-live="polite"></p>
+<ul class="missions" id="mis1"></ul>
+</div></div>
+<div class="journal">
+<label>In your own words: what did the computer do when it “learned”? <textarea data-save="l1a" placeholder="It tried…"></textarea></label>
+<label>What happened on the new farm, and why? <textarea data-save="l1b"></textarea></label>
+</div>
+</section>
+
+<!-- 4 TRAIN -->
+<section class="sec" id="train">
+<h2><span class="n">4</span>Train your own classifier</h2>
+<p class="intro">Now you are the data collector. Pick training examples, give them labels, train a model, and test it on 24 leaves it has never seen. This is exactly what Google Teachable Machine does, using two simple <b>features</b> that the page measures from each leaf’s pixels.</p>
+<div class="cols" style="margin-bottom:6px">
+<div class="box"><h4>Features (the inputs)</h4><p style="margin:0"><b>Spot coverage:</b> the share of leaf pixels that are brown or yellow.<br><b>Greenness:</b> how green the pixels are on average.</p></div>
+<div class="box"><h4>Label (the answer)</h4><p style="margin:0"><b>Healthy</b> or <b>Spotted</b>. You give the labels for training; a plant expert’s labels are used to grade the test.</p></div>
+<div class="box"><h4>Model (the learner)</h4><p style="margin:0"><b>Nearest neighbours:</b> a new leaf gets the label of the training leaves most similar to it.</p></div>
+</div>
+<div class="lab" id="lab2">
+<div class="lab-top"><div><span class="tag">Lab 2</span><h3>Leaf doctor: collect, label, train, test</h3></div><span class="badge">Supervised learning</span></div>
+<div class="lab-body">
+<div class="pte"><div><b>Predict</b>How many examples per class will you need for 90% accuracy?</div><div><b>Try</b>Click a leaf once for Healthy, twice for Spotted, three times to remove it. Then press Train.</div><div><b>Explain</b>Which kinds of training data helped most? Which hurt?</div></div>
+<div class="btn-row" style="gap:8px;margin-bottom:10px"><span class="note">Quick starts:</span>
+<button class="chip" data-preset="one" type="button">1 example each</button>
+<button class="chip" data-preset="farm" type="button">6 + 6, one farm only</button>
+<button class="chip" data-preset="diverse" type="button">8 + 8, varied</button>
+<button class="chip" data-preset="noisy" type="button">Careless labeling</button>
+<button class="chip" data-preset="clear" type="button">Clear all</button>
+</div>
+<div class="buckets"><div class="bucket h" id="bH"><b>Healthy class (<span>0</span>)</b><div class="mini"></div></div><div class="bucket s" id="bS"><b>Spotted class (<span>0</span>)</b><div class="mini"></div></div></div>
+<h4 style="margin:14px 0 8px">Unlabeled leaves you can use for training</h4>
+<div class="leaves" id="l2Pool"></div>
+<div class="btn-row" style="margin:14px 0"><button class="btn pc" type="button" id="l2Train">Train and test the model</button><button class="btn ghost sm" type="button" id="l2Truth" aria-pressed="false">Show the expert’s labels</button></div>
+<p class="fb" id="l2Msg" aria-live="polite"></p>
+<div id="l2Out" hidden>
+<div class="stat"><div><small>Test accuracy</small><b id="l2Acc">–</b></div><div><small>Examples used</small><b id="l2N">–</b></div><div><small>Golden-green leaves right</small><b id="l2Gold">–</b></div></div>
+<div class="lab-split">
+<div><h4 style="margin:6px 0">Test leaves (never seen in training)</h4><div class="leaves" id="l2Test"></div></div>
+<div><h4 style="margin:6px 0">Confusion matrix</h4><table class="cm" id="l2Cm"></table><p class="note">Diagonal (green) cells are correct. A <b>false alarm</b> sends a farmer to spray a healthy plant; a <b>miss</b> lets disease spread.</p></div>
+</div>
+</div>
+<h4 style="margin:18px 0 8px">Feature space: where every leaf sits</h4>
+<canvas class="cv" id="l2Space" aria-label="Scatter plot of leaves by spot coverage and greenness, with the model's decision regions"></canvas>
+<ul class="missions" id="mis2"></ul>
+</div></div>
+<div class="journal">
+<label>Experiment log: record at least three training sets you tried.
+<div class="scroll-x" style="margin-top:6px"><table class="t"><thead><tr><th>Try</th><th>Healthy examples</th><th>Spotted examples</th><th>What was special?</th><th>Test accuracy</th></tr></thead><tbody>
+<tr><td>1</td><td><input class="cell" data-save="t1h"></td><td><input class="cell" data-save="t1s"></td><td><input type="text" data-save="t1n" style="margin:0"></td><td><input class="cell" data-save="t1a"></td></tr>
+<tr><td>2</td><td><input class="cell" data-save="t2h"></td><td><input class="cell" data-save="t2s"></td><td><input type="text" data-save="t2n" style="margin:0"></td><td><input class="cell" data-save="t2a"></td></tr>
+<tr><td>3</td><td><input class="cell" data-save="t3h"></td><td><input class="cell" data-save="t3s"></td><td><input type="text" data-save="t3n" style="margin:0"></td><td><input class="cell" data-save="t3a"></td></tr>
+</tbody></table></div></label>
+<label>Claim, evidence, reasoning: what makes training data “good”? <textarea data-save="l2c" placeholder="Claim: … Evidence: in try 2 … Reasoning: …"></textarea></label>
+</div>
+</section>
+
+<!-- 5 UNSUPERVISED -->
+<section class="sec" id="unsup">
+<h2><span class="n">5</span>Learning without labels</h2>
+<p class="intro">Labeling is slow and expensive: someone has to look at every leaf. <b>Unsupervised learning</b> skips the labels and looks for natural groups in the data. A popular method is <b>k-means clustering</b>.</p>
+<div class="cols">
+<div class="box"><h4>Supervised learning</h4><p style="margin:0">Learns from examples <i>with</i> answers (labels). Goal: predict the label of new data. Lab 2 was supervised.</p></div>
+<div class="box"><h4>Unsupervised learning</h4><p style="margin:0">Gets data <i>without</i> answers. Goal: find structure, such as groups of similar items. It cannot name the groups.</p></div>
+</div>
+<div class="lab" id="lab3">
+<div class="lab-top"><div><span class="tag">Lab 3</span><h3>k-means: find groups on your own</h3></div><span class="badge">Unsupervised learning</span></div>
+<div class="lab-body">
+<div class="pte"><div><b>Predict</b>With k = 2, will the two groups match “healthy” and “spotted”?</div><div><b>Try</b>Press Step a few times and watch the centers ✕ move. Then compare with the real labels.</div><div><b>Explain</b>What can k-means tell a farmer, and what can it not?</div></div>
+<div class="ctrl"><span class="note">Number of groups (k):</span><div class="seg" id="l3K"><button type="button" data-k="2" aria-pressed="true">2</button><button type="button" data-k="3" aria-pressed="false">3</button><button type="button" data-k="4" aria-pressed="false">4</button></div></div>
+<div class="btn-row" style="margin:10px 0"><button class="btn pc sm" type="button" id="l3Step">Step</button><button class="btn sm ghost" type="button" id="l3Run">Run to the end</button><button class="btn sm ghost" type="button" id="l3New">New random start</button><button class="btn sm ghost" type="button" id="l3Truth" aria-pressed="false">Compare with real labels</button></div>
+<canvas class="cv" id="l3Cv" aria-label="Scatter plot of leaves coloured by k-means group"></canvas>
+<p class="fb" id="l3Msg" aria-live="polite"></p>
+<details class="acc"><summary>How k-means works (3 steps)</summary><div><ol><li>Drop k “centers” at random places.</li><li><b>Assign:</b> every point joins the closest center.</li><li><b>Update:</b> each center moves to the middle of its points. Repeat steps 2–3 until nothing changes.</li></ol></div></details>
+<ul class="missions" id="mis3"></ul>
+</div></div>
+<div class="journal"><label>Try k = 3. Look at the leaves in each group. Is there a sensible meaning for the third group? <textarea data-save="l3a"></textarea></label></div>
+</section>
+
+<!-- 6 ACTIVITY -->
+<section class="sec" id="activity">
+<h2><span class="n">6</span>Hands-on: train a real image model with Teachable Machine</h2>
+<p class="intro"><a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Google Teachable Machine</a> is a free website that trains a real neural network in your browser using your webcam or uploaded photos. No account is needed to train.</p>
+<div class="callout warn"><p><b>Privacy note:</b> Teachable Machine trains in the browser. Images are not uploaded unless you choose to save the project to Google Drive or upload a model. Point the webcam at leaves, not faces.</p></div>
+<div class="cols">
+<div class="box"><h3>Materials</h3><ul><li>Computer or Chromebook with a webcam (or phone photos uploaded to the computer)</li><li>8–15 leaves: some healthy, some with spots or holes (printed photos work too)</li><li>A plain sheet of paper as background</li></ul></div>
+<div class="box"><h3>Team roles</h3><ul><li><b>Data collector:</b> holds the leaves</li><li><b>Trainer:</b> runs the computer</li><li><b>Tester:</b> chooses test leaves the model has not seen</li><li><b>Recorder:</b> fills in the log</li></ul></div>
+</div>
+<h3 style="margin-top:22px">Steps</h3>
+<ol class="steps">
+<li><b>Open</b> Teachable Machine → <i>Get Started</i> → <i>Image Project</i> → <i>Standard image model</i>.</li>
+<li><b>Name the classes.</b> Rename “Class 1” to <i>Healthy</i> and “Class 2” to <i>Spotted</i>. (Optional: add a third class, <i>Background</i>, showing only the empty paper.)</li>
+<li><b>Set aside test leaves.</b> Before training, put 2 healthy and 2 spotted leaves in an envelope. These are your <b>test data</b>: they must never be shown during training.</li>
+<li><b>Collect training data.</b> Press <i>Webcam</i> and <i>Hold to Record</i>. Collect about 30 images per class, slowly turning each leaf.</li>
+<li><b>Train.</b> Press <i>Train Model</i> and wait. Do not switch browser tabs while it trains.</li>
+<li><b>Test.</b> Show each test leaf in the <i>Preview</i> panel. Record the class and confidence percentage in the log below.</li>
+<li><b>Experiment.</b> Change one thing at a time and retrain: fewer images (5 per class), a messy background, different lighting, or put two spotted leaves in the Healthy class on purpose.</li>
+</ol>
+<div class="journal">
+<label>Teachable Machine results log
+<div class="scroll-x" style="margin-top:6px"><table class="t"><thead><tr><th>Experiment</th><th>What changed</th><th>Test leaves correct (of 4)</th><th>Average confidence</th></tr></thead><tbody>
+<tr><td>A. Baseline</td><td>About 30 images per class, plain background</td><td><input class="cell" data-save="tmA1"></td><td><input class="cell" data-save="tmA2"></td></tr>
+<tr><td>B</td><td><input type="text" data-save="tmB0" style="margin:0"></td><td><input class="cell" data-save="tmB1"></td><td><input class="cell" data-save="tmB2"></td></tr>
+<tr><td>C</td><td><input type="text" data-save="tmC0" style="margin:0"></td><td><input class="cell" data-save="tmC1"></td><td><input class="cell" data-save="tmC2"></td></tr>
+<tr><td>D</td><td><input type="text" data-save="tmD0" style="margin:0"></td><td><input class="cell" data-save="tmD1"></td><td><input class="cell" data-save="tmD2"></td></tr>
+</tbody></table></div></label>
+<label>Which change hurt accuracy the most? Use your data. <textarea data-save="tm1"></textarea></label>
+<label>Did the model ever give a high confidence for a wrong answer? What does that tell you about trusting AI? <textarea data-save="tm2"></textarea></label>
+</div>
+<details class="acc"><summary>No webcam or no internet?</summary><div><p>Use Lab 2 above, which runs offline once the page has loaded. For an unplugged version, print 20 leaf photos, let one team “train” by sorting 12 of them, write down the features they used, and let another team test those features on the other 8.</p></div></details>
+</section>
+
+<!-- 7 WORLD -->
+<section class="sec" id="world">
+<h2><span class="n">7</span>Real-world uses</h2>
+<div class="cols">
+<div class="box tint"><h3>🌱 Agriculture</h3><p>Phone apps and drones photograph crops and flag possible disease, pests or weeds early, so farmers can treat only the plants that need it and use less spray and water.</p><p class="note" style="margin:0">Data matters: a model trained on one region’s crops may miss diseases or plant varieties from another.</p></div>
+<div class="box tint"><h3>🔐 Cybersecurity</h3><p>Email filters learn the features of spam and phishing (strange links, urgent wording, unusual senders) from millions of labeled messages instead of hand-written rules.</p><p class="note" style="margin:0">Attackers change tactics, so models must keep learning from new examples.</p></div>
+<div class="box tint"><h3>🩺 Healthcare</h3><p>Models trained on labeled medical images can help doctors spot patterns in X-rays or skin photos. A doctor still makes the decision.</p><p class="note" style="margin:0">If training images come mostly from one group of patients, the model can be less accurate for others.</p></div>
+</div>
+</section>
+
+<!-- 8 MYTHS -->
+<section class="sec" id="myths">
+<h2><span class="n">8</span>Common misconceptions</h2>
+<div class="mis-grid">
+<div class="box"><p><b class="wrong">Myth:</b> AI understands what a leaf is.</p><p><b class="right">Better:</b> The model finds patterns in numbers (pixels or features) that matched the labels in training. It has no idea what a plant is.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> More data always means a better model.</p><p><b class="right">Better:</b> More <i>useful, varied and correctly labeled</i> data helps. Thousands of copies of the same kind of leaf, or wrong labels, do not.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> 100% accuracy on the training data means the model is great.</p><p><b class="right">Better:</b> Only accuracy on <b>new test data</b> shows how well it will work in the field. A model can memorise its training examples.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> A model that says “95% confident” is right 95% of the time.</p><p><b class="right">Better:</b> Confidence is the model’s own score and can be high even when it is wrong, especially on unfamiliar data.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> Machine learning means no humans are involved.</p><p><b class="right">Better:</b> People choose the data, write the labels, pick the features and decide how the model is used.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> Unsupervised learning knows the right answer.</p><p><b class="right">Better:</b> It finds groups, but a person must decide what each group means, if anything.</p></div>
+</div>
+</section>
+
+<!-- 9 QUIZ -->
+<section class="sec" id="quiz">
+<h2><span class="n">9</span>Check your understanding</h2>
+<p class="intro">Ten questions. Only your first answer counts toward the score, and every answer shows an explanation.</p>
+<div class="qscore" id="qScore" aria-live="polite"></div>
+<div class="quiz" id="qBox" style="margin-top:14px"></div>
+<ul class="missions" id="mis4"></ul>
+</section>
+
+<!-- 10 EXIT -->
+<section class="sec" id="exit">
+<h2><span class="n">10</span>Exit ticket and reflection</h2>
+<div class="journal">
+<label>1. A school wants an AI that sorts lunch-line photos into “fruit” and “no fruit”. Name one <b>feature</b> and the <b>label</b>. <textarea data-save="x1"></textarea></label>
+<label>2. Their model gets 100% on training photos but 60% on new photos. Give one likely reason and one fix. <textarea data-save="x2"></textarea></label>
+<label>3. Would you use a hand-written rule or machine learning to decide if a number is even? Why? <textarea data-save="x3"></textarea></label>
+<label>4. Reflection: Where in your life do you think machine learning is already making decisions about you? <textarea data-save="x4"></textarea></label>
+</div>
+<p class="note">Answers are saved in this browser only. Use the print button at the top to print or save the page with your answers as a PDF.</p>
+</section>
+
+<!-- 11 TEACHER -->
+<section class="sec" id="teacher">
+<h2><span class="n">11</span>Teacher guide</h2>
+<p class="intro">A suggested plan for four 50-minute periods. Each day follows <b>predict → try → explain</b>, with less guidance as students gain confidence.</p>
+<div class="days">
+<div class="day"><div class="d">Day 1<small>Rules vs. learning</small></div><ul><li><b>Hook (10 min):</b> Pass around real or printed leaves. Ask: “Write a rule that tells a sick leaf from a healthy one.” Collect rules on the board.</li><li><b>Vocabulary (10 min):</b> Flip cards in pairs.</li><li><b>Lab 1 (25 min):</b> Students write a rule, then let the machine learn it, then test on the new farm.</li><li><b>Wrap-up (5 min):</b> “Data + answers → rules.” Pre-assessment if used.</li></ul></div>
+<div class="day"><div class="d">Day 2<small>Training and testing</small></div><ul><li><b>Mini-lesson (10 min):</b> Features, labels, training vs. test data. Why keep test data secret?</li><li><b>Lab 2 (30 min):</b> Teams fill in the experiment log with at least three training sets, including “1 example each” and “careless labeling”.</li><li><b>Discuss (10 min):</b> Share best and worst test accuracy. What was different?</li></ul></div>
+<div class="day"><div class="d">Day 3<small>Teachable Machine</small></div><ul><li><b>Setup (5 min):</b> Roles and privacy note.</li><li><b>Activity (35 min):</b> Baseline model, then experiments B–D.</li><li><b>Gallery walk (10 min):</b> Teams post their most surprising result.</li></ul></div>
+<div class="day"><div class="d">Day 4<small>Unsupervised learning and assessment</small></div><ul><li><b>Lab 3 (15 min):</b> k-means with k = 2, 3 and 4.</li><li><b>Real-world uses (10 min):</b> Agriculture, cybersecurity, healthcare.</li><li><b>Quiz and exit ticket (25 min).</b></li></ul></div>
+</div>
+
+<details class="acc"><summary>Differentiation</summary><div>
+<p><b>Support:</b> Use the quick-start buttons in Lab 2 before free choice. Provide a sentence frame: “When we used ___ examples, accuracy was ___ because ___.” Pair English learners with the vocabulary cards.</p>
+<p><b>Extension:</b> Ask students to (a) find the smallest training set that still reaches 90%, (b) explain the shape of the decision regions in the feature space plot, or (c) in a Python notebook, train scikit-learn’s <code>KNeighborsClassifier</code> on a small CSV of leaf features.</p>
+</div></details>
+
+<details class="acc"><summary>Rubric for the lab journal and exit ticket</summary><div><div class="scroll-x"><table class="t">
+<thead><tr><th>Criterion</th><th>Beginning (1)</th><th>Developing (2)</th><th>Proficient (3)</th></tr></thead>
+<tbody>
+<tr><td>Rules vs. learning</td><td>Restates the definitions</td><td>Gives an example of one approach</td><td>Explains when each approach fits, with an example</td></tr>
+<tr><td>Features and labels</td><td>Confuses the two</td><td>Identifies them in the leaf example</td><td>Identifies them in a new situation</td></tr>
+<tr><td>Data quality</td><td>“More data is better”</td><td>Names one data problem</td><td>Uses logged results to explain how amount, variety and label quality change accuracy</td></tr>
+<tr><td>Evaluation</td><td>Reports training accuracy</td><td>Reports test accuracy</td><td>Explains why test data must be unseen, and what false alarms and misses cost</td></tr>
+</tbody></table></div></div></details>
+
+<details class="acc"><summary>Answer notes for the labs</summary><div>
+<ul>
+<li><b>Lab 1:</b> On the home farm a spot-coverage threshold of about 1.5% separates every leaf: healthy leaves have almost no brown pixels, while even mildly spotted leaves have about 2% or more. The default 18% misses the mildly spotted leaves. On the new farm the spot rule still works fairly well, but a greenness rule fails because the healthy golden-green variety is less green.</li>
+<li><b>Lab 2:</b> “1 example each” is unstable. “1 example each” scores about 83% but is fragile: change which two leaves you use and the score jumps around. “6 + 6, one farm only” also scores about 83%, because it has no mildly spotted examples, so leaves with only a few spots are called healthy. “8 + 8, varied” includes mild spots and golden-green leaves and reaches 100%. “Careless labeling” (golden-green leaves labeled spotted and mild spots labeled healthy) drops to about 58%: the model faithfully learns the mistakes.</li>
+<li><b>Lab 3:</b> With k = 2 the groups mostly separate spotted from not spotted, but golden-green leaves may be grouped by colour instead. Higher k splits the data by colour variety, which is real structure but not the question the farmer asked.</li>
+<li><b>Exit ticket 3:</b> A hand-written rule (n mod 2 = 0) is exact and simple, so machine learning is unnecessary.</li>
+</ul>
+</div></details>
+
+<details class="acc"><summary>Technology and accessibility</summary><div>
+<ul><li>All labs run in the browser with no login, installation or data upload, and work on Chromebooks. After the page loads, Labs 1–3 work offline.</li><li>Leaf images are generated by the page, and their features are measured from the image pixels, much as a vision model would.</li><li>Every lab result is also reported in text (accuracy, counts, messages) for screen-reader users; colours are paired with ✓/✗ marks and shapes.</li><li>Student notes and mission progress are stored only in the browser on that device.</li></ul>
+</div></details>
+
+<details class="acc"><summary>Research and assessment connections</summary><div><p>The labs log the steps the research plan asks for: students record predictions, run an experiment and explain differences between what they predicted and what happened. Journal prompts and the exit ticket can be scored with the rubric above. Quiz items target the AI4K12 “Learning” big idea and can serve as pre/post anchor items.</p></div></details>
+</section>
+
+<!-- 12 NEXT -->
+<section class="sec" id="next">
+<h2><span class="n">12</span>What comes next</h2>
+<div class="cols">
+<div class="box"><h3>Module 2 preview: Computer vision and smart agriculture</h3><p>How do neural networks “see”? Students test a pre-trained plant disease model on drone and phone photos and investigate why it makes mistakes.</p><span class="badge soon">In development</span></div>
+<div class="box"><h3>Careers that use this</h3><ul><li>Machine-learning engineer</li><li>Data scientist</li><li>Precision-agriculture specialist</li><li>Security analyst</li><li>Medical imaging researcher</li></ul></div>
+</div>
+<div class="pn no-print"><a class="btn ghost" href="index.html">← All modules</a><a class="btn pc" href="quantum-1.html">Quantum Module 1 →</a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="m-foot"><div class="wrap"><span>AQuIP: Arkansas Quantum and AI Innovators Pathway · Preliminary module · <a href="../index.html">Quantum-AI Innovators Lab</a>, University of Central Arkansas</span><span>Free to use and adapt for teaching.</span></div></footer>
+
+<script src="common.js?v=1"></script>
+<script>
+M.vocab(M.$('#vocab'), [
+ ['Artificial intelligence', 'Computer systems that do tasks we usually connect with human intelligence, such as recognising images, understanding language or making decisions.', 'Example: a phone app that names a plant from a photo.'],
+ ['Machine learning', 'A kind of AI where the computer improves at a task by finding patterns in examples, instead of following rules a person wrote.', 'Data + answers → rules'],
+ ['Rule-based program', 'A program whose every decision is an if-then rule written by a person.', 'if temperature &lt; 32 then “freeze warning”'],
+ ['Training data', 'The examples a model learns from.', 'Our labeled leaf photos.'],
+ ['Test data', 'Examples kept aside and never used in training, used to check how well the model works on new data.', 'The leaves in the envelope.'],
+ ['Feature', 'A measurable property of an example that the model uses as input.', 'Spot coverage, greenness, leaf size.'],
+ ['Label', 'The correct answer attached to a training example.', '“Healthy” or “spotted”.'],
+ ['Model', 'What the computer produces by learning: a rule that turns features into a prediction.', 'Our nearest-neighbour leaf doctor.'],
+ ['Classification', 'Predicting which category something belongs to.', 'Healthy or spotted? Spam or not spam?'],
+ ['Supervised learning', 'Learning from examples that have labels.', 'Lab 2 and Teachable Machine.'],
+ ['Unsupervised learning', 'Finding patterns or groups in data that has no labels.', 'k-means in Lab 3.'],
+ ['Accuracy', 'The share of test examples the model gets right.', '22 of 24 right = 91.7%.']
+]);
+M.quiz(M.$('#qBox'), [
+ ['What is the main difference between traditional programming and machine learning?', ['Machine learning programs are written in Python', 'In machine learning, the computer finds the rule from labeled examples instead of a person writing it', 'Traditional programs cannot use data', 'Machine learning never makes mistakes'], 1, 'Traditional programs use rules a person writes. Machine learning starts from examples with answers and produces the rule (the model).'],
+ ['A model predicts whether an email is phishing. Which of these is a <b>label</b>?', ['The number of links in the email', 'The time it was sent', '“Phishing” or “safe”', 'The sender’s address'], 2, 'The label is the answer we want to predict. The other options are features: inputs the model uses.'],
+ ['Which is a <b>feature</b> in the leaf classifier?', ['“Spotted”', 'Spot coverage', 'Accuracy', 'The model'], 1, 'Spot coverage is a measured property used as input. “Spotted” is a label, and accuracy is a score.'],
+ ['Why must test data be kept out of training?', ['It makes training faster', 'To measure how well the model works on data it has never seen', 'Test data is always lower quality', 'Teachable Machine requires it'], 1, 'If the model has already seen the test examples, a high score could just mean it memorised them.'],
+ ['A team trains only on leaves from one farm. On a new farm, healthy leaves of a different variety are often called “spotted”. What is the best fix?', ['Train longer on the same data', 'Add correctly labeled examples of the new variety to the training data', 'Remove all healthy leaves', 'Lower the accuracy target'], 1, 'The model never saw that variety. Adding varied, correctly labeled examples teaches it what healthy can look like.'],
+ ['In Lab 2, several Spotted leaves were labeled Healthy by mistake. What usually happens?', ['Nothing, the model ignores wrong labels', 'Accuracy goes up', 'The model learns the mistakes and accuracy on test data drops', 'The model refuses to train'], 2, 'A model has no way to know a label is wrong. It learns whatever the labels say.'],
+ ['Which task is a good fit for <b>unsupervised</b> learning?', ['Predicting tomorrow’s temperature from labeled history', 'Grouping thousands of unlabeled customer purchases into similar types', 'Deciding if an X-ray shows a fracture using labeled X-rays', 'Sorting emails into spam using labeled emails'], 1, 'Unsupervised learning finds structure, such as groups, in data with no labels. The others all rely on labels.'],
+ ['A leaf model reports “Healthy, 97% confidence” for a leaf that is actually spotted. What does this show?', ['Confidence scores can be high even when the model is wrong', 'The leaf must really be healthy', '97% confidence means 97% accuracy', 'The model is broken and must be deleted'], 0, 'Confidence is the model’s own score. On unfamiliar data it can be confidently wrong, which is why people check important decisions.'],
+ ['For which problem is a simple hand-written rule better than machine learning?', ['Recognising handwritten letters', 'Converting Celsius to Fahrenheit', 'Spotting disease in crop photos', 'Detecting a new kind of phishing email'], 1, 'The conversion has an exact formula (F = 9/5·C + 32). No data or learning is needed.'],
+ ['A model has 98% accuracy on its training data but 62% on test data. What is the most likely problem?', ['The model memorised its training examples and does not generalise', 'The test data is too large', 'The model is perfect', 'Accuracy was calculated wrong'], 0, 'A big gap between training and test accuracy usually means the model learned the details of its examples rather than the general pattern (overfitting), or the test data is different from the training data.']
+], M.$('#qScore'));
+M.$('[data-preset="clear"]').addEventListener('click', function(){ /* handled in ai1.js preset */ });
+</script>
+<script src="ai1.js?v=4"></script>
+</body>
+</html>

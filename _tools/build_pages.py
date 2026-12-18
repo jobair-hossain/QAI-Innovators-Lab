@@ -112,7 +112,8 @@ NAV = [
                      ('program-cyber.html', 'Cybersecurity', 'Cyber Innovators Lab', 'shield', 'p-cyber'),
                      ('program-quantum.html', 'Quantum Computing', 'Quantum Innovators Lab', 'atom', 'p-quantum'),
                      ('program-life.html', 'Life Skills', 'Life Innovators Lab · Life Journey game', 'life', 'p-life'),
-                     ('games/choice-island/index.html', 'Choice Island', 'Story game about honesty · ages 6–12', 'game', 'p-life')]),
+                     ('games/choice-island/index.html', 'Choice Island', 'Story game about honesty · ages 6–12', 'game', 'p-life'),
+                     ('modules/index.html', 'AQuIP Learning Modules', 'AI and quantum modules for high school', 'book', 'p-quantum')]),
  ('Summer Camps', None, [('camps.html', 'All summer camps', 'Dates, format and FAQ', 'calendar', 'p-brand'),
                          ('camp-2026.html', 'Summer 2026', 'AI Innovators Lab · completed', 'ai', 'p-ai'),
                          ('camp-2027.html', 'Summer 2027', 'Quantum + AI camp · planning', 'atom', 'p-quantum')]),
@@ -143,11 +144,11 @@ def footer():
     return f'''<footer class="site-foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-about"><a class="brand" href="index.html">{logo("f")}<span><b>Quantum-AI Innovators Lab</b><small>{SLOGAN}</small></span></a>
 <p class="foot-desc">An education and outreach initiative preparing young people through hands-on learning in AI, cybersecurity, quantum computing and life skills.</p>
-<a class="foot-parent" href="{QSHIELD}" target="_blank" rel="noopener">{icon("shield")}<span><small>An initiative of the</small><b>Q-SHIELD Lab</b></span>{icon("ext")}</a>
+<a class="foot-parent" href="{QSHIELD}" target="_blank" rel="noopener"><img class="foot-parent-logo" src="assets/img/q-shield-emblem.svg" width="48" height="48" alt=""><span><small>An initiative of the</small><b>Q-SHIELD Lab</b></span>{icon("ext")}</a>
 <ul class="foot-contact"><li>{icon("pin")}<span>Department of Computer Science and Engineering<br>University of Central Arkansas, Conway, Arkansas</span></li><li>{icon("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>
 </div>
 {col('Programs', L(('Artificial Intelligence', 'program-ai.html'), ('Cybersecurity', 'program-cyber.html'), ('Quantum Computing', 'program-quantum.html'), ('Life Skills', 'program-life.html'), ('Choice Island', 'games/choice-island/index.html')))}
-{col('Camps and learning', L(('Summer Camps', 'camps.html'), ('Summer 2026', 'camp-2026.html'), ('Summer 2027', 'camp-2027.html'), ('Learning Resources', 'resources.html'), ('Student Projects', 'projects.html')))}
+{col('Camps and learning', L(('Summer Camps', 'camps.html'), ('Summer 2026', 'camp-2026.html'), ('Summer 2027', 'camp-2027.html'), ('Learning Resources', 'resources.html'), ('AQuIP Learning Modules', 'modules/index.html'), ('Student Projects', 'projects.html')))}
 {col('The lab', L(('About Us', 'about.html'), ('Our Team', 'team.html'), ('Partners and Sponsors', 'partners.html'), ('Get Involved', 'get-involved.html')) + [('Q-SHIELD Lab ↗', QSHIELD, ' target="_blank" rel="noopener"')])}
 <div class="foot-stats">{VISITS.replace("{cls}", " foot-visits")}<p>No accounts or cookies. Visits are counted anonymously by country.</p></div>
 </div><div class="foot-base"><span>© <span data-year>2026</span> Quantum-AI Innovators Lab · A <a href="{QSHIELD}" target="_blank" rel="noopener">Q-SHIELD Lab</a> initiative · University of Central Arkansas</span><a class="to-top" href="#main">Back to top{icon("arrow")}</a></div></div></footer>'''
@@ -476,6 +477,8 @@ def camp2027():
 
 RES = [
  # name, url, program, levels, desc, by, lab
+ ('AQuIP AI Module 1: How Machines Learn', 'modules/ai-1.html', 'ai', 'advanced educators', 'A complete high school module: rules vs. learning, features and labels, training a leaf-disease classifier, k-means, a quiz and a teacher guide.', 'Quantum-AI Innovators Lab', True),
+ ('AQuIP Quantum Module 1: From Bits to Qubits', 'modules/quantum-1.html', 'quantum', 'advanced educators', 'A complete high school module: superposition, the Bloch sphere, measurement, gate puzzles, a quiz and a teacher guide.', 'Quantum-AI Innovators Lab', True),
  ('Choice Island', 'games/choice-island/index.html', 'life', 'young', 'Eight picture-story adventures about lying, cheating and unkind behavior, with mini-games and talk cards.', 'Quantum-AI Innovators Lab', True),
  ('Life Journey', 'program-life.html#play', 'life', 'young', 'Seven chapters of everyday choices with experiments, stories and reflection questions.', 'Quantum-AI Innovators Lab', True),
  ('Teach the AI', 'program-ai.html#demo', 'ai', 'young junior', 'A browser lab that shows how an AI learns from examples, and how bad data misleads it.', 'Quantum-AI Innovators Lab', True),

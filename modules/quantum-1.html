@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Module 1: From Bits to Qubits and Superposition · AQuIP · Quantum-AI Innovators Lab</title>
+<meta name="description" content="A complete, interactive high school module on classical bits, qubits, superposition, the Bloch sphere and measurement, with simulations, circuit puzzles, a quiz and a teacher guide.">
+<meta name="theme-color" content="#0A1A3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="modules.css?v=1">
+<script>try{var t=localStorage.getItem('fil-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+</head>
+<body class="mod t-q" data-page="qc1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="m-head"><div class="wrap">
+<a class="m-brand" href="../index.html" aria-label="Quantum-AI Innovators Lab home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E6BFF"/><stop offset="1" stop-color="#7357FF"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgm)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-opacity=".6"><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(-32 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(32 24 24)"/></g><path d="M24 14.5l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#FFC23D"/><circle cx="38.2" cy="15.6" r="2.7" fill="#4BE3A3"/><circle cx="9.8" cy="32.4" r="2.2" fill="#6FD3FF"/></svg><span>Quantum-AI Innovators Lab<small>AQuIP learning modules</small></span></a>
+<nav aria-label="Modules"><a class="keep" href="index.html">All modules</a><a href="ai-1.html">AI 1</a><a href="quantum-1.html" aria-current="page">Quantum 1</a></nav>
+<div class="m-tools">
+<button class="icon-btn" id="printBtn" aria-label="Print this module"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
+<button class="icon-btn" id="themeBtn" aria-label="Dark mode" aria-pressed="false"><svg class="ic sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><svg class="ic moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+</div></div></header>
+
+<main id="main">
+<section class="m-hero"><div class="wrap">
+<ol class="crumbs"><li><a href="../index.html">Home</a></li><li><a href="index.html">AQuIP modules</a></li><li aria-current="page">Quantum Module 1</li></ol>
+<span class="kick">Quantum Computing · Module 1 of 5</span>
+<h1>From Bits to Qubits: Superposition and Measurement</h1>
+<p class="lead">Every app on your phone runs on bits that are 0 or 1. A quantum computer uses qubits, which can be in a blend of 0 and 1 until they are measured. Students predict, build and measure qubit states, solve gate puzzles, and test whether a qubit is really just a hidden coin.</p>
+<ul class="meta">
+<li>🎓 <span><b>Grades 9–12</b></span></li>
+<li>🕒 <span><b>4 class periods</b> of about 50 minutes</span></li>
+<li>💻 <span>Runs in any browser, including Chromebooks</span></li>
+<li>🧮 <span>Math: percentages and squares; trigonometry optional</span></li>
+</ul>
+</div></section>
+
+<div class="wrap m-grid">
+<aside class="toc no-print" aria-label="On this page">
+<h2>On this page</h2>
+<ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#vocab">Key vocabulary</a></li>
+<li><a href="#coins">Bits and coins</a></li>
+<li><a href="#qubit">The qubit</a></li>
+<li><a href="#gates">Gate puzzles</a></li>
+<li><a href="#notcoin">Not just a coin</a></li>
+<li><a href="#activity">Hands-on activity</a></li>
+<li><a href="#world">Real-world uses</a></li>
+<li><a href="#myths">Common misconceptions</a></li>
+<li><a href="#quiz">Check your understanding</a></li>
+<li><a href="#exit">Exit ticket</a></li>
+<li><a href="#teacher">Teacher guide</a></li>
+<li><a href="#next">What comes next</a></li>
+</ol>
+<div class="prog"><small class="note">Your missions</small><br><b id="progN">0/13</b><div class="bar"><i id="progBar"></i></div><small class="note">Saved on this device only. <button class="chip" id="progReset" type="button" style="padding:2px 9px;font-size:12px">Reset</button></small></div>
+</aside>
+
+<article>
+<!-- 1 -->
+<section class="sec" id="overview">
+<h2><span class="n">1</span>Overview</h2>
+<p class="intro">A light switch is on or off. A coin on a table is heads or tails. A qubit is different: before you look, it can be in a <b>superposition</b>, a precise mix of 0 and 1 with its own probabilities. When you measure it, you get a plain 0 or 1, and the superposition is gone.</p>
+<div class="callout"><p><b>Big question:</b> If measuring a qubit only ever gives 0 or 1, how can we tell it was ever anything more than a bit?</p></div>
+<div class="cols">
+<div class="box"><h3>By the end, I can…</h3><ul class="checks">
+<li>compare a classical bit with a qubit;</li>
+<li>describe a superposition and predict its measurement probabilities;</li>
+<li>use the Bloch sphere to picture a qubit state;</li>
+<li>explain what measurement does to a qubit (collapse) and why we repeat circuits many times (shots);</li>
+<li>apply X and H gates and predict their effect;</li>
+<li>give evidence that superposition is not just a coin we haven’t looked at.</li>
+</ul></div>
+<div class="box"><h3>At a glance</h3>
+<table class="t"><tbody>
+<tr><th>Prior knowledge</th><td>Percentages, basic probability. Squaring numbers.</td></tr>
+<tr><th>Labs</th><td>4 in-browser labs and 1 hands-on activity (coins, Quirk or IBM Quantum Composer)</td></tr>
+<tr><th>Assessment</th><td>10-question check, exit ticket, prediction journal, rubric</td></tr>
+<tr><th>Materials</th><td>Browser; 2 coins per pair; optional free IBM Quantum account</td></tr>
+</tbody></table></div>
+</div>
+<h3 style="margin-top:26px">Curriculum alignment</h3>
+<div class="scroll-x"><table class="t">
+<thead><tr><th>Framework</th><th>How this module connects</th></tr></thead>
+<tbody>
+<tr><td><i>Key Concepts for Future QIS Learners</i> (NSF/White House OSTP, 2020)</td><td>Quantum states and superposition; measurement gives probabilistic outcomes and changes the state; the qubit as the basic unit of quantum information.</td></tr>
+<tr><td>Arkansas Introduction to Computer Science (465000)</td><td>Extends binary data representation (bits) to qubits; algorithms as sequences of operations (gates).</td></tr>
+<tr><td>Mathematics: Statistics and Probability (HSS-IC.A.2)</td><td>Decide whether a probability model is consistent with simulated results, using repeated measurements.</td></tr>
+<tr><td>Physics and chemistry</td><td>Complements units on atoms, light and the quantum model without requiring a new course.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="vocab">
+<h2><span class="n">2</span>Key vocabulary</h2>
+<p class="intro">Tap a card to flip it.</p>
+<div class="vocab" id="vocab"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="coins">
+<h2><span class="n">3</span>Bits and coins</h2>
+<p class="intro">A classical <b>bit</b> is always exactly 0 or exactly 1. Computers store numbers, text and pictures as long strings of bits, such as <code>01000001</code> for the letter A.</p>
+<p>A spinning coin is a popular first picture of a qubit: while it spins it seems to be “both” heads and tails, and when it lands you get one answer. The coin teaches one true idea: <b>a single result tells you little; you learn probabilities by repeating many times</b>. Later in this module you will find out where the coin picture breaks down.</p>
+<div class="lab"><div class="lab-top"><div><span class="tag">Lab 1</span><h3>The spinning coin: probability from repeated trials</h3></div><span class="badge">Warm-up</span></div>
+<div class="lab-body">
+<div class="pte"><div><b>Predict</b>If you flip a fair coin 10 times, will you always get exactly 5 heads?</div><div><b>Try</b>Flip 1, then 10, then 1,000 times. Watch the bars and the dashed “expected” lines.</div><div><b>Explain</b>Why do bigger samples land closer to the expected value?</div></div>
+<div class="lab-split">
+<div><canvas class="cv" id="c1Coin" aria-label="Animated coin"></canvas>
+<div class="btn-row" style="margin:12px 0"><button class="btn pc sm" type="button" data-flip="1">Flip once</button><button class="btn sm ghost" type="button" data-flip="10">Flip 10</button><button class="btn sm ghost" type="button" data-flip="100">Flip 100</button><button class="btn sm ghost" type="button" data-flip="1000">Flip 1,000</button><button class="btn sm ghost" type="button" id="c1Reset">Clear</button></div>
+<div class="ctrl"><label>Chance of heads <input type="range" id="c1P" min="0" max="100" value="50"><output id="c1Po">50%</output></label></div></div>
+<div><canvas class="cv" id="c1Hist" aria-label="Bar chart of heads and tails"></canvas><div class="stat"><div><small>Flips</small><b id="c1N">0</b></div><div><small>Heads gap from expected</small><b id="c1Gap">–</b></div></div></div>
+</div>
+<ul class="missions" id="mis1"></ul>
+</div></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="qubit">
+<h2><span class="n">4</span>The qubit and the Bloch sphere</h2>
+<p class="intro">A qubit’s state is written with two <b>amplitudes</b>, one for 0 and one for 1:</p>
+<p class="eq">|ψ⟩ = α|0⟩ + β|1⟩, &nbsp; with &nbsp; |α|² + |β|² = 1</p>
+<div class="cols">
+<div class="box"><h4>The Born rule</h4><p style="margin:0">When you measure, you get <b>0 with probability |α|²</b> and <b>1 with probability |β|²</b>. Example: α = 0.866, β = 0.5 gives 0.866² = 75% for 0 and 0.5² = 25% for 1.</p></div>
+<div class="box"><h4>The Bloch sphere</h4><p style="margin:0">Every one-qubit state is an arrow to a point on a sphere. North pole = |0⟩, south pole = |1⟩. The <b>height</b> of the arrow sets the probabilities. Going <b>around</b> (angle φ, the phase) does not change the probabilities, but it matters for gates.</p></div>
+<div class="box"><h4>Measurement</h4><p style="margin:0">Measuring forces a 0 or 1 answer and <b>collapses</b> the state to |0⟩ or |1⟩. To see the probabilities you must prepare the same state again and again and count: each run is a <b>shot</b>.</p></div>
+</div>
+<div class="lab"><div class="lab-top"><div><span class="tag">Lab 2</span><h3>Qubit explorer: build, predict, measure</h3></div><span class="badge">Superposition</span></div>
+<div class="lab-body">
+<div class="pte"><div><b>Predict</b>Set a state, then type the % of zeros you expect before measuring.</div><div><b>Try</b>Measure one shot and watch the collapse. Then measure 100 or 1,000 fresh copies.</div><div><b>Explain</b>Why can one shot never reveal the state?</div></div>
+<div class="lab-split">
+<div><canvas class="cv" id="q2Cv" aria-label="Bloch sphere showing the qubit state. Drag to rotate."></canvas></div>
+<div>
+<p class="eq" id="q2Psi" aria-live="polite" style="font-size:15.5px"></p>
+<div class="ctrl"><label>θ (tilt from |0⟩) <input type="range" id="q2T" min="0" max="180" value="60"><output id="q2To">60°</output></label></div>
+<div class="ctrl"><label>φ (phase, around) <input type="range" id="q2F" min="0" max="360" value="0"><output id="q2Fo">0°</output></label></div>
+<div class="btn-row" style="gap:6px"><span class="note">Presets:</span><button class="chip" type="button" data-st="0,0">|0⟩</button><button class="chip" type="button" data-st="180,0">|1⟩</button><button class="chip" type="button" data-st="90,0">|+⟩</button><button class="chip" type="button" data-st="90,180">|−⟩</button><button class="chip" type="button" data-st="90,90">|+i⟩</button></div>
+<div style="margin:14px 0 4px;font-weight:600;font-size:14.5px">Probabilities (Born rule)</div>
+<div style="display:grid;grid-template-columns:30px 1fr 56px;gap:6px 10px;align-items:center;font-size:14.5px">
+<span>P(0)</span><span style="height:14px;background:var(--bg2);border-radius:8px;overflow:hidden"><i id="q2Bar0" style="display:block;height:100%;background:#0A9BE0"></i></span><b id="q2P0"></b>
+<span>P(1)</span><span style="height:14px;background:var(--bg2);border-radius:8px;overflow:hidden"><i id="q2Bar1" style="display:block;height:100%;background:#F08A00"></i></span><b id="q2P1"></b>
+</div>
+<div class="journal" style="margin:14px 0 6px"><label>My prediction for P(0), in % <input type="number" id="q2Pred" min="0" max="100" step="1" placeholder="e.g. 75" style="max-width:140px"></label></div>
+<div class="btn-row" style="gap:8px"><button class="btn pc sm" type="button" data-shots="1">Measure 1 shot</button><button class="btn sm ghost" type="button" data-shots="100">100 shots</button><button class="btn sm ghost" type="button" data-shots="1000">1,000 shots</button><button class="btn sm ghost" type="button" id="q2Col" hidden>Prepare again</button></div>
+</div></div>
+<p class="fb" id="q2Msg" aria-live="polite"></p>
+<canvas class="cv" id="q2Hist" aria-label="Histogram of measurement results with expected values" style="max-width:560px"></canvas>
+<p class="note">Bars = measured fraction. Dashed lines = Born-rule prediction.</p>
+<ul class="missions" id="mis2"></ul>
+</div></div>
+<div class="journal">
+<label>Fill in: P(0) for |+⟩ is ___ and for |+i⟩ is ___. What is the same and what is different about these two states? <textarea data-save="q2a"></textarea></label>
+<label>Challenge: find θ that gives P(0) = 75%. How does it relate to the formula P(0) = cos²(θ/2)? <textarea data-save="q2b"></textarea></label>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="gates">
+<h2><span class="n">5</span>Quantum gates and circuit puzzles</h2>
+<p class="intro">Quantum programs are <b>circuits</b>: a qubit starts in |0⟩, passes through <b>gates</b> that rotate its arrow, and is measured at the end. Unlike AND or OR, every quantum gate can be undone, so no information is lost.</p>
+<div class="cols">
+<div class="box"><h4><span class="qg gX" style="display:inline-grid;margin-right:6px">X</span> Pauli-X</h4><p style="margin:0">The quantum NOT. Swaps |0⟩ and |1⟩: a half-turn around the x-axis.</p></div>
+<div class="box"><h4><span class="qg gH" style="display:inline-grid;margin-right:6px">H</span> Hadamard</h4><p style="margin:0">Creates superposition: |0⟩ → |+⟩ (50/50) and |1⟩ → |−⟩ (also 50/50). Doing H twice undoes it.</p></div>
+<div class="box"><h4><span class="qg gZ" style="display:inline-grid;margin-right:6px">Z</span> and <span class="qg gS" style="display:inline-grid;margin:0 6px">S</span> phase gates</h4><p style="margin:0">Turn the arrow <i>around</i> the vertical axis (Z by 180°, S by 90°). Probabilities stay the same, but later gates act differently.</p></div>
+</div>
+<div class="lab"><div class="lab-top"><div><span class="tag">Lab 3</span><h3 id="q3Title">Puzzle</h3></div><div id="q3Dots" class="seg" aria-label="Choose a puzzle"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
+<div class="lab-body">
+<div class="callout" style="margin-top:0"><p><b>Goal:</b> <span id="q3Goal"></span></p></div>
+<div class="btn-row" style="gap:8px"><span class="note">Add a gate:</span><button class="qg gX" type="button" data-gate="X" aria-label="Add X gate">X</button><button class="qg gH" type="button" data-gate="H" aria-label="Add H gate">H</button><button class="qg gZ" type="button" data-gate="Z" aria-label="Add Z gate">Z</button><button class="qg gS" type="button" data-gate="S" aria-label="Add S gate">S</button><button class="btn sm ghost" type="button" id="q3Clear">Clear circuit</button></div>
+<div class="qwire" id="q3Wire" aria-label="Circuit. Click a gate on the wire to remove it."></div>
+<p class="note">Circuit: <span id="q3Seq"></span> · Click a gate on the wire to remove it.</p>
+<div class="lab-split">
+<div><canvas class="cv" id="q3Cv" aria-label="Bloch sphere of the circuit output"></canvas></div>
+<div><p class="eq" id="q3Psi" style="font-size:15px"></p><canvas class="cv" id="q3Hist" aria-label="Predicted or measured results"></canvas>
+<div class="btn-row" style="margin-top:12px"><button class="btn sm ghost" type="button" id="q3Run">Run 1,024 shots</button><button class="btn pc sm" type="button" id="q3Check">Check my answer</button></div></div>
+</div>
+<p class="fb" id="q3Fb" aria-live="polite"></p>
+<ul class="missions" id="mis3"></ul>
+</div></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="notcoin">
+<h2><span class="n">6</span>Superposition is not just a hidden coin</h2>
+<p class="intro">Here is the big test. Two mystery boxes each hand you a qubit. Measure them directly and both give 0 or 1 about half the time. Are they the same?</p>
+<div class="cols">
+<div class="box"><h4>Box A: a hidden coin</h4><p style="margin:0">Inside, a machine flips a coin and prepares |0⟩ or |1⟩. The qubit is definitely one or the other; we just don’t know which.</p></div>
+<div class="box"><h4>Box B: true superposition</h4><p style="margin:0">Inside, an H gate prepares |+⟩ = 0.707|0⟩ + 0.707|1⟩ every time.</p></div>
+</div>
+<div class="lab"><div class="lab-top"><div><span class="tag">Lab 4</span><h3>Two boxes, one test</h3></div><span class="badge">Evidence</span></div>
+<div class="lab-body">
+<div class="pte"><div><b>Predict</b>If you add an H gate before measuring, what will each box give?</div><div><b>Try</b>Run each box with and without the extra H gate.</div><div><b>Explain</b>Which box can a hidden coin explain? Which can it not?</div></div>
+<div class="cols">
+<div><h4>Box A (hidden coin)</h4><label class="ctrl"><input type="checkbox" id="q4HA"> Apply H before measuring</label><button class="btn pc sm" type="button" data-box="A">Run 100 shots</button><canvas class="cv" id="q4A" style="margin-top:10px" aria-label="Box A results"></canvas></div>
+<div><h4>Box B (superposition)</h4><label class="ctrl"><input type="checkbox" id="q4HB"> Apply H before measuring</label><button class="btn pc sm" type="button" data-box="B">Run 100 shots</button><canvas class="cv" id="q4B" style="margin-top:10px" aria-label="Box B results"></canvas></div>
+</div>
+<details class="acc"><summary>What is going on? (open after you have tried both)</summary><div><p>With H first, Box B gives 0 <b>every time</b>, because H turns |+⟩ back into |0⟩. Box A stays 50/50: H turns |0⟩ into |+⟩ and |1⟩ into |−⟩, and both of those are 50/50. A superposition is a definite state with its own phase, not a coin we haven’t looked at. That extra structure is what lets the two paths to |1⟩ cancel, an effect called <b>interference</b>, which quantum algorithms rely on.</p></div></details>
+<ul class="missions" id="mis4"></ul>
+</div></div>
+<div class="journal"><label>Write a claim, evidence and reasoning: “Superposition is / is not the same as not knowing.” <textarea data-save="q4a" placeholder="Claim: … Evidence: Box B with H gave … Reasoning: …"></textarea></label></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="activity">
+<h2><span class="n">7</span>Hands-on activity</h2>
+<p class="intro">Three parts: an unplugged coin experiment, then the same ideas in two real quantum tools used by researchers.</p>
+<details class="acc" open><summary>Part A · Unplugged: class coin experiment (15 min)</summary><div>
+<ol class="steps"><li>Each pair flips a coin 20 times and records heads (0) and tails (1).</li><li>Combine results across the class in the table below.</li><li>Compare small and large samples. Which is closer to 50%?</li><li>Discuss: the coin was <i>already</i> heads or tails before you looked. Is a qubit like that? (Revisit after Lab 4.)</li></ol>
+<div class="scroll-x"><table class="t" id="coinT"><thead><tr><th>Group</th><th>Heads (0)</th><th>Tails (1)</th><th>% heads</th></tr></thead><tbody></tbody><tfoot><tr><th>Class total</th><th id="ctH">0</th><th id="ctT">0</th><th id="ctP">–</th></tr></tfoot></table></div>
+</div></details>
+<details class="acc"><summary>Part B · Quirk: drag-and-drop simulator, no account (15 min)</summary><div>
+<p><a href="https://algassert.com/quirk" target="_blank" rel="noopener">Quirk</a> is a free, open-source circuit simulator that runs in the browser and shows results live as you place gates.</p>
+<ol class="steps"><li>Open Quirk. Drag an <b>H</b> gate onto the top wire. Look at the probability display on the right of the wire: about 50% for “on” (1).</li><li>Replace H with <b>X</b>. Now the qubit is 1 for certain.</li><li>Put <b>H, H</b> in a row. Predict first, then check: back to 0% chance of 1.</li><li>Try <b>H, Z, H</b>. Compare with your answer to Puzzle 4.</li><li>Find the Bloch sphere display in Quirk’s toolbox and drop it after your gates to see the arrow.</li></ol></div></details>
+<details class="acc"><summary>Part C · IBM Quantum Composer: run with shots (20 min, optional)</summary><div>
+<p><a href="https://quantum.cloud.ibm.com/composer" target="_blank" rel="noopener">IBM Quantum Composer</a> needs a free IBM Quantum account, so teachers should check school policy and create accounts ahead of time.</p>
+<ol class="steps"><li>Start a new circuit. Drag <b>H</b> onto qubit q[0] and add a <b>measurement</b>.</li><li>Look at the probabilities view: it should show about 50% for 0 and 50% for 1.</li><li>Run the circuit with 1,024 shots on a simulator and record the counts.</li><li>Compare with Lab 2. Are the counts exactly 512 and 512? Should they be?</li><li>Extension (Module 5 preview): if a real quantum computer is available, run the same circuit and compare noisy hardware results with the ideal simulator.</li></ol></div></details>
+<div class="journal"><label>Record: counts from Quirk/IBM for H then measure (out of 1,024 if possible) <input type="text" data-save="actC" placeholder="0: ___ 1: ___"></label></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="world">
+<h2><span class="n">8</span>Real-world uses</h2>
+<div class="cols">
+<div class="box tint"><h3>💻 Quantum computing</h3><p>Today’s quantum computers have from a handful to over a thousand qubits, but they are noisy. Researchers test them on chemistry simulations, optimization and new algorithms. All of them start with the ideas in this module: superposition, gates and repeated measurement.</p></div>
+<div class="box tint"><h3>🔐 Security</h3><p><b>Quantum key distribution</b> uses the fact that measuring a qubit disturbs it, so an eavesdropper leaves traces. Meanwhile, future large quantum computers could break some of today’s encryption, which is why new “post-quantum” encryption standards are being adopted.</p></div>
+<div class="box tint"><h3>🩺 Sensing and health</h3><p>MRI scanners use the quantum spin of atoms in the body. New quantum sensors measure magnetic fields and time with extreme precision, for navigation, brain imaging and geology.</p></div>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="myths">
+<h2><span class="n">9</span>Common misconceptions</h2>
+<div class="mis-grid">
+<div class="box"><p><b class="wrong">Myth:</b> A qubit in superposition is secretly 0 or 1 and we just don’t know which.</p><p><b class="right">Better:</b> Lab 4 shows a measurable difference: the superposition |+⟩ can be turned back into 0 every time; a hidden coin cannot.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> A qubit stores infinitely many bits of information.</p><p><b class="right">Better:</b> The arrow can point anywhere, but one measurement gives only one bit. You cannot read out α and β from one qubit.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> Quantum computers try every answer at once and print the best one.</p><p><b class="right">Better:</b> Measurement gives one random outcome. Quantum algorithms use interference so that wrong answers cancel and right ones become likely.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> “50/50” means the state is |+⟩.</p><p><b class="right">Better:</b> Many states are 50/50 (|+⟩, |−⟩, |+i⟩…). They differ in phase, which shows up after more gates.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> Measuring just reads the qubit without changing it.</p><p><b class="right">Better:</b> Measurement collapses the state to |0⟩ or |1⟩. The superposition is gone afterwards.</p></div>
+<div class="box"><p><b class="wrong">Myth:</b> Quantum computers will replace laptops.</p><p><b class="right">Better:</b> They are expected to help with specific problems. Everyday tasks will stay on classical computers.</p></div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="sec" id="quiz">
+<h2><span class="n">10</span>Check your understanding</h2>
+<p class="intro">Ten questions. Only your first answer counts toward the score, and every answer shows an explanation.</p>
+<div class="qscore" id="qScore" aria-live="polite"></div>
+<div class="quiz" id="qBox" style="margin-top:14px"></div>
+</section>
+
+<!-- 11 -->
+<section class="sec" id="exit">
+<h2><span class="n">11</span>Exit ticket and reflection</h2>
+<div class="journal">
+<label>1. A qubit is 0.6|0⟩ + 0.8|1⟩. What are P(0) and P(1)? Show your work. <textarea data-save="x1"></textarea></label>
+<label>2. You measure a qubit once and get 1. Your friend says “so it was |1⟩”. Do you agree? Explain. <textarea data-save="x2"></textarea></label>
+<label>3. Why does IBM Quantum Composer run a circuit 1,024 times instead of once? <textarea data-save="x3"></textarea></label>
+<label>4. Reflection: what surprised you most, and what question do you still have? <textarea data-save="x4"></textarea></label>
+</div>
+<p class="note">Answers are saved in this browser only. Use the print button at the top to print or save as PDF.</p>
+</section>
+
+<!-- 12 -->
+<section class="sec" id="teacher">
+<h2><span class="n">12</span>Teacher guide</h2>
+<p class="intro">A suggested plan for four 50-minute periods. Keep the math visual first (arrow height = probability) and add α and β as students are ready.</p>
+<div class="days">
+<div class="day"><div class="d">Day 1<small>Bits and probability</small></div><ul><li><b>Hook (10 min):</b> “How does your phone store a selfie?” → bits. Show the letter A as 01000001.</li><li><b>Part A coin experiment (15 min)</b> and Lab 1 (10 min).</li><li><b>Vocabulary (10 min)</b> and pre-assessment if used (5 min).</li></ul></div>
+<div class="day"><div class="d">Day 2<small>The qubit</small></div><ul><li><b>Mini-lesson (10 min):</b> α|0⟩ + β|1⟩, the Born rule, the Bloch sphere.</li><li><b>Lab 2 (30 min):</b> Students must type a prediction before every multi-shot run. Collect predictions on the board.</li><li><b>Discuss (10 min):</b> Why can’t one shot reveal the state?</li></ul></div>
+<div class="day"><div class="d">Day 3<small>Gates and circuits</small></div><ul><li><b>Gate demo (10 min):</b> X, H, Z on the Bloch sphere.</li><li><b>Lab 3 puzzles (25 min)</b> in pairs.</li><li><b>Quirk or IBM Composer (15 min):</b> Part B or C.</li></ul></div>
+<div class="day"><div class="d">Day 4<small>Evidence for superposition</small></div><ul><li><b>Lab 4 (15 min):</b> Hidden coin vs. superposition. Claim-evidence-reasoning write-up.</li><li><b>Real-world uses (10 min).</b></li><li><b>Quiz and exit ticket (25 min).</b></li></ul></div>
+</div>
+<details class="acc"><summary>Differentiation</summary><div>
+<p><b>Support:</b> Use only θ and the presets in Lab 2, and describe states as “arrow height”. Provide the sentence frame: “I predicted ___% zeros because the arrow is ___. I measured ___%.”</p>
+<p><b>Extension:</b> Derive P(0) = cos²(θ/2). Show that H·H = I using 2×2 matrices. In Python with Qiskit, build <code>QuantumCircuit(1)</code>, apply <code>h(0)</code>, measure and compare counts with Lab 2.</p>
+</div></details>
+<details class="acc"><summary>Rubric for journal and exit ticket</summary><div><div class="scroll-x"><table class="t">
+<thead><tr><th>Criterion</th><th>Beginning (1)</th><th>Developing (2)</th><th>Proficient (3)</th></tr></thead>
+<tbody>
+<tr><td>Bit vs. qubit</td><td>“A qubit is 0 and 1 at the same time” with no detail</td><td>Describes superposition with probabilities</td><td>Describes amplitudes, measurement outcomes and collapse correctly</td></tr>
+<tr><td>Prediction</td><td>No prediction or guess</td><td>Predicts from the picture</td><td>Predicts from |α|² or cos²(θ/2) and explains differences from data</td></tr>
+<tr><td>Measurement</td><td>Believes one shot shows the state</td><td>Knows many shots are needed</td><td>Explains collapse and sampling variation with evidence</td></tr>
+<tr><td>Evidence for superposition</td><td>No distinction from a coin</td><td>States that they differ</td><td>Uses Lab 4 data (H first) to argue the difference</td></tr>
+</tbody></table></div></div></details>
+<details class="acc"><summary>Answer notes</summary><div><ul>
+<li><b>Lab 2:</b> θ = 60° gives P(0) = cos²(30°) = 75%. |+⟩ and |+i⟩ are both 50/50 but point in different directions (different phase).</li>
+<li><b>Puzzles:</b> 1) X. 2) H. 3) H, H. 4) H, Z, H. 5) X, H (or H, Z).</li>
+<li><b>Exit 1:</b> P(0) = 0.6² = 0.36 and P(1) = 0.8² = 0.64; they add to 1.</li>
+<li><b>Exit 2:</b> No. A 1 is possible from any state with β ≠ 0; after measurement it <i>is</i> |1⟩, but before it may have been a superposition.</li>
+<li><b>Exit 3:</b> Each run gives one random bit; repeating builds the probability distribution.</li>
+</ul></div></details>
+<details class="acc"><summary>Technology and accessibility</summary><div><ul><li>All labs run in the browser with no login, installation or upload. They work on Chromebooks and offline after the page loads.</li><li>The simulator calculates the exact quantum state; shot results use the computer’s random numbers, just like a real simulator.</li><li>Results are reported in text as well as charts; 0 and 1 use distinct colours plus labels.</li><li>Notes and missions are stored only in the browser on that device.</li></ul></div></details>
+<details class="acc"><summary>Research and assessment connections</summary><div><p>Lab 2 asks students to commit to a numeric prediction before each multi-shot run and reports the gap. These prediction–observation pairs, journal answers and the Lab 4 claim-evidence-reasoning text can be scored with the rubric and used as evidence of conceptual change. Quiz items align with the <i>Key Concepts for Future QIS Learners</i> and can serve as pre/post anchor items.</p></div></details>
+</section>
+
+<!-- 13 -->
+<section class="sec" id="next">
+<h2><span class="n">13</span>What comes next</h2>
+<div class="cols">
+<div class="box"><h3>Module 2 preview: Entanglement</h3><p>Two qubits can share one state, so that measuring one tells you the other. Students build a Bell-state circuit and check the correlations over 1,000 shots.</p><span class="badge soon">In development</span></div>
+<div class="box"><h3>Careers that use this</h3><ul><li>Quantum software developer</li><li>Quantum hardware engineer</li><li>Cryptographer</li><li>Physicist or materials scientist</li><li>Quantum sensing engineer</li></ul></div>
+</div>
+<div class="pn no-print"><a class="btn ghost" href="ai-1.html">← AI Module 1</a><a class="btn pc" href="index.html">All modules →</a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="m-foot"><div class="wrap"><span>AQuIP: Arkansas Quantum and AI Innovators Pathway · Preliminary module · <a href="../index.html">Quantum-AI Innovators Lab</a>, University of Central Arkansas</span><span>Free to use and adapt for teaching.</span></div></footer>
+
+<script src="common.js?v=1"></script>
+<script>
+M.vocab(M.$('#vocab'), [
+ ['Classical bit', 'The basic unit of ordinary computer information. Always exactly 0 or exactly 1.', 'A light switch: off or on.'],
+ ['Qubit', 'A quantum bit. Its state is a combination α|0⟩ + β|1⟩ until it is measured.', 'Made from atoms, ions, light or tiny circuits.'],
+ ['Superposition', 'A qubit state that is a combination of |0⟩ and |1⟩ with definite amplitudes, not just “unknown”.', '|+⟩ = 0.707|0⟩ + 0.707|1⟩'],
+ ['Amplitude', 'The number (α or β) in front of |0⟩ or |1⟩. Squaring its size gives a probability.', 'α = 0.6 → P(0) = 0.36'],
+ ['Born rule', 'The rule that turns amplitudes into measurement probabilities: P(0) = |α|², P(1) = |β|².', 'They always add to 1.'],
+ ['Measurement', 'Reading a qubit. It always gives 0 or 1.', 'Each reading is random.'],
+ ['Collapse', 'After measurement the qubit is left in |0⟩ or |1⟩, whichever was observed. The superposition is gone.', 'Measure again: same answer.'],
+ ['Shot', 'One run of a circuit from start to measurement. Many shots build up the probabilities.', 'IBM often runs 1,024 shots.'],
+ ['Bloch sphere', 'A sphere where every one-qubit state is an arrow. North = |0⟩, south = |1⟩.', 'Height sets the probabilities.'],
+ ['Phase', 'The direction of the arrow around the sphere (φ). Does not change probabilities right away, but changes what gates do.', '|+⟩ vs |−⟩'],
+ ['Pauli-X gate', 'The quantum NOT gate. Swaps |0⟩ and |1⟩.', 'X|0⟩ = |1⟩'],
+ ['Hadamard gate (H)', 'Creates an equal superposition from |0⟩ or |1⟩. Applying it twice gives back the start.', 'H|0⟩ = |+⟩, H|+⟩ = |0⟩']
+]);
+M.quiz(M.$('#qBox'), [
+ ['How is a qubit different from a classical bit?', ['A qubit can only be 0', 'A qubit can be in a superposition of 0 and 1 until it is measured', 'A qubit stores ten bits at once', 'There is no difference'], 1, 'A bit is always 0 or 1. A qubit can be α|0⟩ + β|1⟩; measuring gives 0 or 1 with probabilities |α|² and |β|².'],
+ ['A qubit is in the state 0.8|0⟩ + 0.6|1⟩. What is the probability of measuring 0?', ['80%', '64%', '36%', '60%'], 1, 'Square the amplitude: 0.8² = 0.64 = 64%. And 0.6² = 36% for 1; together 100%.'],
+ ['You measure a qubit in the state |+⟩ once and get 1. What is its state right after the measurement?', ['Still |+⟩', '|1⟩', '|0⟩', 'Half |0⟩ and half |1⟩'], 1, 'Measurement collapses the state to the observed result. It is now |1⟩, and measuring again gives 1.'],
+ ['Why do quantum computers run the same circuit many times (shots)?', ['To warm up the hardware', 'Because each run gives one random result, and many runs reveal the probabilities', 'To make the answer more random', 'Because qubits forget their state'], 1, 'One shot gives a single 0 or 1. Counting many shots estimates the probabilities, just like flipping a coin many times.'],
+ ['On the Bloch sphere, which state is the north pole?', ['|1⟩', '|+⟩', '|0⟩', '|−⟩'], 2, 'North pole = |0⟩, south pole = |1⟩, and the equator holds the 50/50 states.'],
+ ['What does the Hadamard gate do to |0⟩?', ['Turns it into |1⟩', 'Leaves it unchanged', 'Turns it into the equal superposition |+⟩', 'Measures it'], 2, 'H|0⟩ = |+⟩ = 0.707|0⟩ + 0.707|1⟩, a 50/50 superposition.'],
+ ['A circuit applies H and then H again to |0⟩. What will 1,000 shots show?', ['About 500 zeros and 500 ones', 'All zeros', 'All ones', 'About 750 zeros'], 1, 'The second H undoes the first. The two paths to 1 cancel through interference, so you get 0 every time.'],
+ ['Which statement about |+⟩ and |−⟩ is true?', ['They give different probabilities when measured', 'They give the same 50/50 probabilities but are different states', 'They are the same state', '|−⟩ has negative probability'], 1, 'Both are 50/50 when measured directly. They differ in phase: after one more H, |+⟩ gives 0 and |−⟩ gives 1.'],
+ ['In Lab 4, why does Box B (superposition) give all zeros after an extra H, while Box A (hidden coin) stays 50/50?', ['Box B is broken', 'A superposition has a definite phase that H can turn back into |0⟩; a random mix of |0⟩ and |1⟩ does not', 'Box A has more qubits', 'H only works on hidden coins'], 1, 'This is evidence that superposition is not just missing knowledge. The superposition interferes; the hidden coin does not.'],
+ ['Which claim about quantum computers is most accurate?', ['They try all answers at once and print the best one', 'They will soon replace all laptops', 'They use superposition and interference to make correct answers more likely for certain problems', 'They never make errors'], 2, 'Quantum algorithms arrange interference so that right answers become likely. They help with specific problems and today’s hardware is noisy.']
+], M.$('#qScore'));
+/* class coin table */
+(function(){
+  var tb = M.$('#coinT tbody');
+  for (var i = 1; i <= 8; i++) {
+    var tr = M.h('tr', null, '<td>Pair ' + i + '</td><td><input class="cell" type="number" min="0" data-save="ch' + i + '"></td><td><input class="cell" type="number" min="0" data-save="ct' + i + '"></td><td class="cp">–</td>');
+    tb.appendChild(tr);
+  }
+  function upd() {
+    var H = 0, T = 0;
+    M.$$('#coinT tbody tr').forEach(function (tr) {
+      var h = +(M.$('[data-save^="ch"]', tr).value || 0), t = +(M.$('[data-save^="ct"]', tr).value || 0);
+      M.$('.cp', tr).textContent = h + t ? Math.round(100 * h / (h + t)) + '%' : '–'; H += h; T += t;
+    });
+    M.$('#ctH').textContent = H; M.$('#ctT').textContent = T; M.$('#ctP').textContent = H + T ? Math.round(1000 * H / (H + T)) / 10 + '%' : '–';
+  }
+  M.$$('#coinT input').forEach(function (el) {
+    var k = 'aquip:qc1:j:' + el.dataset.save;
+    try { var v = localStorage.getItem(k); if (v != null) el.value = JSON.parse(v); } catch (e) {}
+    el.addEventListener('input', function () { try { localStorage.setItem(k, JSON.stringify(el.value)); } catch (e) {} upd(); });
+  });
+  upd();
+})();
+</script>
+<script src="qc1.js?v=2"></script>
+</body>
+</html>
