@@ -1,0 +1,23 @@
+{
+ "updated": "2026-12-19T12:09:09Z",
+ "countries": {
+  "US": 5,
+  "DE": 3,
+  "NL": 3,
+  "CA": 1,
+  "IE": 1,
+  "IN": 1
+ },
+ "states": {
+  "AR": 3,
+  "NY": 1,
+  "VA": 1
+ },
+ "continents": {
+  "EU": 7,
+  "NA": 6,
+  "AS": 1
+ },
+ "visitors": 15,
+ "pageviews": 58
+}
